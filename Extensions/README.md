@@ -58,6 +58,8 @@ Try this with the included [lamp parts key](../Knowledge/parts.md). Find “shad
 
 A larger private library can later use retrieval-augmented generation (RAG). Your retriever picks relevant passages and your assistant uses them to answer the question. Keep originals, text extracts, search indexes and caches out of any shared demo or reader build.
 
+If you connect a retriever, keep it on demand rather than mandatory for small edits: run it when you ask to check your sources, or let the assistant suggest a lookup in one line for a bigger decision. Break the decision into two to four focused questions, check more than one source, ask at least once for limits or exceptions, skip index and endnote pages as evidence, and read neighboring pages or sections when a passage cuts off mid-thought. Cite each grounded recommendation inline with the title and exact locator from the retrieved result, distinguishing PDF pages from printed page numbers or using chapter and segment locators for reflowable books. Treat any recommendation without an inline citation as the assistant’s own judgment, and never cite a book or page from memory.
+
 ## Use another device
 
 For a team that already runs Grok Bot and T3 Code, the [remote handoff outline](remote-handoff.md) shows what a separate adapter would need to do. The starter can also be used from two ordinary chats with access to the same folder.
