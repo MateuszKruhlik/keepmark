@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="561.6pt" height="313.2pt" viewBox="0 0 561.6 313.2" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="origin-title origin-desc">
+ <title id="origin-title">Projects in my private workshop</title>
+ <desc id="origin-desc">Project index entries in 2026: 42 on July 31, 45 on August 31, 51 on September 30, 54 on October 31, 57 on November 30 and 57 on December 4. Includes archived projects.</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Keepmark</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 313.2
+L 561.6 313.2
+L 561.6 0
+L 0 0
+z
+" style="fill: #faf9f5"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 67.392 263.088
+L 516.672 263.088
+L 516.672 68.904
+L 67.392 68.904
+z
+" style="fill: #faf9f5"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 67.392 263.088
+L 67.392 68.904
+" clip-path="url(#p0a62029806)" style="fill: none; stroke: #d9e1d9; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #496258" x="67.392" y="275.305773" transform="rotate(-0 67.392 275.305773)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 210.020571 263.088
+L 210.020571 68.904
+" clip-path="url(#p0a62029806)" style="fill: none; stroke: #d9e1d9; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #496258" x="210.020571" y="275.305773" transform="rotate(-0 210.020571 275.305773)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 352.649143 263.088
+L 352.649143 68.904
+" clip-path="url(#p0a62029806)" style="fill: none; stroke: #d9e1d9; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #496258" x="352.649143" y="275.305773" transform="rotate(-0 352.649143 275.305773)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 495.277714 263.088
+L 495.277714 68.904
+" clip-path="url(#p0a62029806)" style="fill: none; stroke: #d9e1d9; stroke-width: 0.75; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #496258" x="495.277714" y="275.305773" transform="rotate(-0 495.277714 275.305773)">60</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9"/>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #19322b" x="58.392" y="90.591534" transform="rotate(-0 58.392 90.591534)">31 Jul</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10"/>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #19322b" x="58.392" y="122.424547" transform="rotate(-0 58.392 122.424547)">31 Aug</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #19322b" x="58.392" y="154.25799" transform="rotate(-0 58.392 154.25799)">30 Sep</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #19322b" x="58.392" y="186.091432" transform="rotate(-0 58.392 186.091432)">31 Oct</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13"/>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #19322b" x="58.392" y="217.924875" transform="rotate(-0 58.392 217.924875)">30 Nov</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14"/>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #19322b" x="58.392" y="249.758317" transform="rotate(-0 58.392 249.758317)">4 Dec</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 67.392 78.135698
+L 366.912 78.135698
+L 366.912 94.689089
+L 67.392 94.689089
+z
+" clip-path="url(#p0a62029806)" style="fill: #83a99b"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 67.392 109.969141
+L 388.306286 109.969141
+L 388.306286 126.522531
+L 67.392 126.522531
+z
+" clip-path="url(#p0a62029806)" style="fill: #83a99b"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 67.392 141.802584
+L 431.094857 141.802584
+L 431.094857 158.355974
+L 67.392 158.355974
+z
+" clip-path="url(#p0a62029806)" style="fill: #83a99b"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 67.392 173.636026
+L 452.489143 173.636026
+L 452.489143 190.189416
+L 67.392 190.189416
+z
+" clip-path="url(#p0a62029806)" style="fill: #83a99b"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 67.392 205.469469
+L 473.883429 205.469469
+L 473.883429 222.022859
+L 67.392 222.022859
+z
+" clip-path="url(#p0a62029806)" style="fill: #83a99b"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 67.392 237.302911
+L 473.883429 237.302911
+L 473.883429 253.856302
+L 67.392 253.856302
+z
+" clip-path="url(#p0a62029806)" style="fill: #275c4a"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #19322b" x="372.973714" y="89.659464" transform="rotate(-0 372.973714 89.659464)">42</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #19322b" x="394.368" y="121.492906" transform="rotate(-0 394.368 121.492906)">45</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #19322b" x="437.156571" y="153.326349" transform="rotate(-0 437.156571 153.326349)">51</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #19322b" x="458.550857" y="185.159792" transform="rotate(-0 458.550857 185.159792)">54</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #19322b" x="479.945143" y="216.993234" transform="rotate(-0 479.945143 216.993234)">57</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #19322b" x="479.945143" y="248.826677" transform="rotate(-0 479.945143 248.826677)">57</text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #19322b" x="17.9712" y="31.32" transform="rotate(-0 17.9712 31.32)">Projects in my private workshop</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496258" x="19.0944" y="53.244" transform="rotate(-0 19.0944 53.244)">Project index entries, July–December 2026</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496258" x="19.0944" y="302.238" transform="rotate(-0 19.0944 302.238)">Each bar counts entries on that date, including archived projects.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0a62029806">
+   <rect x="67.392" y="68.904" width="449.28" height="194.184"/>
+  </clipPath>
+ </defs>
+</svg>

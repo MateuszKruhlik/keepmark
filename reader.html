@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="x-dns-prefetch-control" content="off"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Keepmark · Offline reader</title><style>
+:root {color-scheme:light; --ink:#192e2a; --muted:#52645f; --accent:#12654f;
+  --line:#cbd6cf; --paper:#fdfcf8; --wash:#edf2ec; font:100%/1.5 system-ui,sans-serif}
+* {box-sizing:border-box}
+body {margin:0; color:var(--ink); background:var(--paper)}
+[hidden] {display:none!important}
+a {color:var(--accent); text-underline-offset:.18em; overflow-wrap:anywhere}
+:focus-visible {outline:3px solid #aa5112; outline-offset:3px}
+.skip {position:absolute; left:.6rem; top:-8rem; z-index:2; background:white; padding:.75rem}
+.skip:focus {top:.6rem}
+header {display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1rem; color:#f7f8ec; background:#193d35;
+  padding:.85rem max(1.25rem,calc((100vw - 74rem)/2))}
+.brand {font:bold 1.65rem Georgia,serif; color:inherit; text-decoration:none}
+header span {font-size:.875rem; color:#d5e5d7}
+.layout {display:grid; grid-template-columns:16.5rem minmax(0,1fr); max-width:76rem; margin:auto}
+aside {padding:2rem 1.25rem; border-inline-end:1px solid var(--line); min-height:calc(100vh - 3.7rem)}
+summary {cursor:pointer; font-weight:650; padding:.6rem .25rem; min-height:44px}
+.search {margin:.75rem 0 1.5rem}
+input {font:inherit; width:100%; min-height:44px; padding:.55rem .7rem; border:1px solid #8a9e93;
+  border-radius:.4rem; background:#fff; color:var(--ink)}
+.group {font-size:.82rem; letter-spacing:.03em; color:var(--muted); margin:1.3rem .6rem .3rem}
+.navlink {display:block; padding:.65rem .7rem; min-height:44px; border-radius:.3rem;
+  color:var(--ink); font-size:.94rem; text-decoration:none; line-height:1.4}
+.navlink[aria-current="page"] {background:#dcebe1; color:#124d3b; font-weight:650;
+  box-shadow:inset 3px 0 var(--accent)}
+@media(hover:hover) and (pointer:fine) {.navlink:hover {background:var(--wash); text-decoration:underline}}
+main {min-width:0; padding:clamp(2rem,4vw,4.2rem) clamp(1.25rem,5vw,5rem) 4rem}
+article {max-width:64ch; margin:0 auto 4rem; font:1.125rem/1.7 Georgia,serif; overflow-wrap:anywhere}
+.source {font:.8rem/1.5 ui-monospace,monospace; color:var(--muted)}
+h1,h2,h3 {line-height:1.15; text-wrap:balance}
+h1 {font-size:clamp(2.3rem,5vw,3.8rem); font-weight:500; letter-spacing:-.045em;
+  margin:.45rem 0 1.5rem; border-bottom:1px solid var(--line); padding-bottom:1.25rem}
+h2,h3 {font-weight:550; margin:1.9rem 0 .7rem; font-size:1.65rem}
+p {margin:.9em 0}
+li+li {margin-top:.55rem}
+ul,ol {padding-inline-start:1.5em}
+table {border-collapse:collapse; width:100%; margin:1.25rem 0; font: .94rem/1.55 system-ui,sans-serif}
+th,td {padding:.75rem .65rem; border-bottom:1px solid var(--line); text-align:start; vertical-align:top}
+th {background:var(--wash); font-weight:600}
+th:first-child {min-width:6rem}
+article :is(h1,h2,h3,h4,h5,h6):focus-visible {outline:0; border-inline-start:3px solid #aa5112; padding-inline-start:.5rem}
+pre {overflow:auto}
+code {font-size:.9em}
+.snippet {display:block; color:var(--muted); font-size:.85rem; margin-top:.12rem}
+#count {font-size:.875rem; color:var(--muted)}
+.sr {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.onpage {font:.95rem/1.45 system-ui,sans-serif; display:flex; flex-wrap:wrap; gap:0 1rem;
+  margin:-.8rem 0 1.25rem}
+.onpage a {display:inline-flex; min-height:44px; align-items:center}
+@media(max-width:48rem) {
+  .layout {display:block} aside {min-height:0; padding:.4rem 1.25rem; border:none; border-bottom:1px solid var(--line)}
+  main {padding:1.6rem 1.25rem 3rem} article {font-size:1.09rem}
+}
+@media(max-width:36rem) {
+  table:not(.empty),table:not(.empty) tbody,table:not(.empty) tr,table:not(.empty) td {display:block}
+  table:not(.empty) thead {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+  table:not(.empty) tr {padding:.55rem .8rem; border:1px solid var(--line); margin:.6rem 0; border-radius:.3rem}
+  table:not(.empty) td {padding:.35rem 0; border:0}
+  table:not(.empty) td::before {content:attr(data-label); display:block; font-size:.78rem;
+    color:var(--muted); font-weight:650}
+  table.empty {display:block; overflow-x:auto}
+}
+</style></head>
+<body><a class="skip" href="#doc-readme">Skip to document</a>
+<header><a class="brand" href="#doc-readme">Keepmark</a><span>Example snapshot</span></header>
+<div class="layout"><aside><details id="library" open><summary>Document library</summary>
+<div class="search" role="search" hidden><label class="sr" for="query">Search all documents</label>
+<input id="query" type="search" placeholder="Search all documents" autocomplete="off" spellcheck="false">
+<div id="count" role="status"></div><nav id="results" aria-label="Search results"></nav></div>
+<nav id="directory" aria-label="Documents"><p class="group">Start here</p><a class="navlink" href="#doc-readme">Keepmark</a>
+<a class="navlink" href="#doc-templates-decision">Your first decision</a><p class="group">Lamp project</p><a class="navlink" href="#doc-context-lamp">Fold lamp</a>
+<a class="navlink" href="#doc-work-lamp">Lamp leaflet decision</a>
+<a class="navlink" href="#doc-product-instruction">Fold lamp leaflet</a><p class="group">Workshop project</p><a class="navlink" href="#doc-context-workshop">3D workshop</a>
+<a class="navlink" href="#doc-work-workshop">3D workshop decisions</a><p class="group">Reference &amp; methods</p><a class="navlink" href="#doc-knowledge-parts">Lamp parts and drawing</a>
+<a class="navlink" href="#doc-experts-ux-writing">UX Writing</a>
+<a class="navlink" href="#doc-experts-ux">UX</a><p class="group">Workspace</p><a class="navlink" href="#doc-context-projects">Projects</a>
+<a class="navlink" href="#doc-agents">Working in Keepmark</a>
+<a class="navlink" href="#doc-skills-onboard-project-skill">Start a project</a><p class="group">Extensions</p><a class="navlink" href="#doc-extensions-readme">When you need more</a>
+<a class="navlink" href="#doc-extensions-remote-handoff">Optional remote handoff</a></nav></details></aside>
+<main><article id="doc-readme" aria-labelledby="doc-readme--keepmark">
+<div class="source">README.md</div>
+<h1 tabindex="-1" id="doc-readme--keepmark">Keepmark</h1>
+<p><strong>Give a teammate or a fresh AI chat the decisions you actually approved.</strong></p>
+<p>Keepmark is one plain-Markdown decision card per project: the exact choice, the reason, what you ruled out and what is still open. It starts with one decision, keeps a short log as the project grows, and works in any AI chat or in Codex and Claude Code, with nothing to install.</p>
+<p><a href="#doc-templates-decision">Start a decision for your project</a> · <a href="#doc-work-lamp">Explore the example decision</a></p>
+<p>GitHub topics · <a href="https://github.com/topics/decision-log">decision-log</a> · <a href="https://github.com/topics/markdown-template">markdown-template</a> · <a href="https://github.com/topics/agents-md">agents-md</a> · <a href="https://github.com/topics/product-design">product-design</a></p>
+<h2 tabindex="-1" id="doc-readme--who-its-for">Who it’s for</h2>
+<p>Made by a product designer, for anything you design or build: a screen, an assembly leaflet, a 3D-printed part, a home server, a trip. Use it when a decision will outlast the conversation where you made it: you’ll come back after a break, hand the work to someone else, or need a “no” to stay a no. One person keeps the card current.</p>
+<p><strong>When to skip it.</strong> If the approved version and its reason are already easy to find in your team’s tracker, keep them there. If your decisions all concern one codebase, records kept beside the code may suit you better. If you need conversations captured automatically, a searchable archive of thousands of sources or formal approval permissions, choose a tool that provides those features.</p>
+<h2 tabindex="-1" id="doc-readme--what-you-can-do-with-it">What you can do with it</h2>
+<ul><li><strong>Return after a break.</strong> After a week on another project, you remember discussing three versions. Open the project’s card to find what still stands, what replaced an earlier try and the test you still need to run.</li><li><strong>Hand off a review.</strong> An engineer or collaborator asks what to build. Send the card with the approved changes and a link to the artifact. They can also see which alternative is still a proposal.</li><li><strong>Keep a no.</strong> You ruled out a $1,200 tool or a risky shortcut and know what would make you reconsider. Record it as an active <code>NO-BUY:</code> or <code>Boundary:</code> row with its reopen trigger so the idea does not creep back three months later. <a href="#doc-work-workshop">See the 3D workshop card</a>.</li><li><strong>Check a promise against research.</strong> A tooltip says “Undo anytime.” Your test covered the same session. Record that limit and check date under <strong>Evidence</strong>, then check whether undo still works after someone closes and reopens the file. <a href="#doc-experts-ux-writing--check-a-claim-against-sources">Try the UX Writing method</a>.</li></ul>
+<pre><code>Artifact + under review
+          |
+     + evidence
+          v
+       Proposal
+          |
+     you approve
+          v
+  Decision + reason
+          |
+          v
+    Next question
+          |
+    share one file
+          v
+Teammate or fresh AI chat</code></pre>
+<h2 tabindex="-1" id="doc-readme--bring-your-own-project">Bring your own project</h2>
+<p><strong>Ordinary chat.</strong> Copy the <a href="#doc-templates-decision">blank card</a> into a file named after your project. Fill in the artifact, what is under review and your next question. Paste it into the chat. When you accept a change, ask the chat to return the updated card with the exact choice, reason and date under <strong>Decision</strong> (and in the <strong>Decision log</strong> once you have two decisions), then save it over your file. Once the log is long, ask for only the new and changed rows. In a fresh chat, paste that saved file and ask <strong>“What have I approved so far, why, and what is still open?”</strong></p>
+<p><strong>File-aware assistant.</strong> Download the ZIP from GitHub or clone the repo. Open the folder in Codex or Claude Code. Try <strong>“Read AGENTS.md. Set up Checkout using this payment-status frame [paste frame link]. We’ve approved ‘Pending’ until the bank confirms the payment. The declined-payment message is still open.”</strong> The <a href="#doc-skills-onboard-project-skill">onboarding guide</a> creates a project page and a decision card, then links them from the <a href="#doc-context-projects">project map</a>. Keep your existing product files where they are.</p>
+<p><strong>Offline.</strong> Open <code>reader.html</code> from the downloaded folder in a browser. Choose <strong>Your first decision → Download blank card</strong>. The reader shows both bundled examples and gives you an editable Markdown file.</p>
+<h2 tabindex="-1" id="doc-readme--where-the-files-live">Where the files live</h2>
+<pre><code>keepmark/
+|-- Templates/decision.md
+|-- Context/projects.md
+|-- Work/       decisions
+|-- Product/    example file
+|-- Knowledge/  source notes
+|-- Experts/    example methods
+|-- Extensions/ extra guides
+|-- skills/onboard-project/
+|-- tools/      reader builder
+|-- AGENTS.md
+`-- reader.html</code></pre>
+<p>The <a href="#doc-extensions-readme">extensions guide</a> covers adding your own expert, splitting a card by area when it grows long, keeping private references outside the starter (none are included) and rebuilding the reader.</p>
+<h2 tabindex="-1" id="doc-readme--try-it-in-two-chats">Try it in two chats</h2>
+<p>In the fictional lamp project, step 2 of an assembly leaflet says “Turn the collar,” which could refer to either of two parts. “Lower collar” (D-01) changes meaning when the folded lamp is flipped. The <a href="#doc-product-instruction--step-2">accepted instruction</a> (D-02) uses the <a href="#doc-knowledge-parts">printed parts key</a>: <strong>“Turn the pivot collar (A) clockwise to lock the arm.”</strong> Whether to label both collars on the drawing sits under <strong>Proposal</strong>.</p>
+<ol><li>Give the first chat a copy of the <a href="#doc-work-lamp">lamp decision</a>. Say <strong>“I’ve decided to label both collars A and B on the drawing. Add that as D-03 alongside D-02, update Decision, and keep the artwork and reader test under Next.”</strong> In an ordinary chat, copy the updated card back into your file. In a file-aware assistant, check the saved Markdown.</li><li>Give a fresh chat that updated card, or open the same folder in your file-aware assistant (with <code>AGENTS.md</code>). Ask <strong>“What decisions are active on the lamp leaflet, and what still needs doing?”</strong> It should recover both active choices (D-02 and D-03) and leave both the artwork and the reader test open.</li></ol>
+<h2 tabindex="-1" id="doc-readme--where-it-came-from">Where it came from</h2>
+<p>I’m Matik (<a href="https://mateuszkruhlik.com">Mateusz Kruhlik</a>), a product designer. Keepmark grew out of Omni Brain, an earlier workspace I built to keep my project notes and methods together. I kept testing it in my private workshop on client work, studio projects and things I built for myself.</p>
+<p>The <a href="https://github.com/MateuszKruhlik/omni-brain/commit/e55c6cbb587af8416ac1e31c1bd7186cbf57f724">first Omni Brain commit</a> dates to April 2026. By December 4, 2026, my workshop had a page for each of <strong>57 projects</strong>, up from 42 in the index at the end of July. In <strong>44 of those folders</strong>, I kept a separate file for decisions; <strong>34 of the 35</strong> I actually used held more than one decision.</p>
+<p>My private workshop also had its own phone connection so I could send feedback with my laptop shut. That remote setup is not built into Keepmark — though <a href="#doc-extensions-remote-handoff">an unbuilt adapter outline</a> is included if you want to design your own. What I kept in this standalone template is the piece I wanted in every project: one plain file showing what I approved and why.</p>
+<h3 tabindex="-1" id="doc-readme--influences">Influences</h3>
+<p>Two public conversations that informed that work are <a href="https://www.youtube.com/watch?v=3pSATWHe2W4">Greg Róg and Adam Gospodarczyk on product documentation and agent autonomy (in Polish)</a> and <a href="https://www.youtube.com/watch?v=cV4UX7yTIDg">Angie Jones on context, access and feedback</a>.</p>
+</article>
+<article id="doc-templates-decision" aria-labelledby="doc-templates-decision--your-first-decision">
+<div class="source">Templates/decision.md</div>
+<h1 tabindex="-1" id="doc-templates-decision--your-first-decision">Your first decision</h1>
+<p class="onpage"><a download="my-project.md" href="data:text/markdown;charset=utf-8;base64,IyBZb3VyIGZpcnN0IGRlY2lzaW9uCgoqKkFydGlmYWN0KiogwrcgW1RoZSBmaWxlLCBzY3JlZW4sIHN5c3RlbSBvciBwbGFuIHRoaXMgY2FyZCBpcyBhYm91dCwgd2l0aCBhIGxpbmtdCgoqKlVuZGVyIHJldmlldyoqIMK3IFtXaGF0IGlzIGJlaW5nIHF1ZXN0aW9uZWQgbm93OiB0aGUgZXhhY3Qgd29yZHMsIGJlaGF2aW9yLCBzZXR1cCBvciBvcHRpb25dCgoqKkV2aWRlbmNlKiogwrcgVW5jaGVja2VkLiAoT3B0aW9uYWwg4oCUIGFkZCB3aGF0IHlvdSBvYnNlcnZlZCBvciByZWFkLCBhbmQgd2hlbiB5b3UgY2hlY2tlZCBpdC4pCgoqKlByb3Bvc2FsKiogwrcgW1N1Z2dlc3RlZCBjaGFuZ2UsIG9wZW4gdW50aWwgYXBwcm92ZWRdCgoqKkRlY2lzaW9uKiogwrcgT3BlbiB1bnRpbCBJIGFwcHJvdmUgb25lLiAoV3JpdGUgdGhlIGNob2ljZSwgdGhlIHJlYXNvbiBhbmQgdGhlIGRhdGUuKQoKKipOZXh0KiogwrcgW09uZSBvcGVuIHF1ZXN0aW9uLCB1bnJ1biBjaGVjaywgb3Igd2hhdCB3b3VsZCByZW9wZW4gdGhpc10KCiMjIERlY2lzaW9uIGxvZwoKV2hlbiBhIHNlY29uZCBkZWNpc2lvbiBhcnJpdmVzLCBsaXN0IGV2ZXJ5IGRlY2lzaW9uIGhlcmUsIG9uZSBjaG9pY2UgcGVyIHJvdywgYW5kIGtlZXAgdGhlIGxhdGVzdCBpbiAqKkRlY2lzaW9uKiouIFN0YXR1cyBpcyBgQWN0aXZlYCAoaXQgc3RpbGwgc3RhbmRzLCBpbmNsdWRpbmcgYSBubykgb3IgYFN1cGVyc2VkZWQgYnkgRC0wMmAuIFN0YXJ0IGEgbGFzdGluZyBubyB3aXRoIGBOTy1CVVk6YCwgYFJlamVjdGVkOmAgb3IgYEJvdW5kYXJ5OmAuCgp8IElEIHwgRGF0ZSB8IERlY2lzaW9uIHwgU3RhdHVzIHwgUmVhc29uIG9yIHJlb3BlbiB0cmlnZ2VyIHwKfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfAo=">Download blank card</a></p>
+<nav class="onpage" aria-label="On this page"><a href="#doc-templates-decision--decision-log">Decision log</a></nav>
+<p><strong>Artifact</strong> · [The file, screen, system or plan this card is about, with a link]</p>
+<p><strong>Under review</strong> · [What is being questioned now: the exact words, behavior, setup or option]</p>
+<p><strong>Evidence</strong> · Unchecked. (Optional — add what you observed or read, and when you checked it.)</p>
+<p><strong>Proposal</strong> · [Suggested change, open until approved]</p>
+<p><strong>Decision</strong> · Open until I approve one. (Write the choice, the reason and the date.)</p>
+<p><strong>Next</strong> · [One open question, unrun check, or what would reopen this]</p>
+<h2 tabindex="-1" id="doc-templates-decision--decision-log">Decision log</h2>
+<p>When a second decision arrives, list every decision here, one choice per row, and keep the latest in <strong>Decision</strong>. Status is <code>Active</code> (it still stands, including a no) or <code>Superseded by D-02</code>. Start a lasting no with <code>NO-BUY:</code>, <code>Rejected:</code> or <code>Boundary:</code>.</p>
+<table class="empty"><thead><tr><th scope="col">ID</th><th scope="col">Date</th><th scope="col">Decision</th><th scope="col">Status</th><th scope="col">Reason or reopen trigger</th></tr></thead><tbody>
+</tbody></table>
+</article>
+<article id="doc-context-lamp" aria-labelledby="doc-context-lamp--fold-lamp">
+<div class="source">Context/lamp.md</div>
+<h1 tabindex="-1" id="doc-context-lamp--fold-lamp">Fold lamp</h1>
+<p>A fictional project for a designer preparing the assembly leaflet for a folding desk lamp. Someone unpacking it has to lock the arm while both collars are visible.</p>
+<p>The design task is one line in step 2 and its relationship to the printed parts key. The leaflet is the product artifact. An illustration is described in the reference so the exercise works with plain text.</p>
+<p>Start with the <a href="#doc-work-lamp">current decision and open question</a>. The <a href="#doc-product-instruction">leaflet</a> contains the accepted wording, and the <a href="#doc-knowledge-parts">reference</a> supplies the engineering terms and drawing description.</p>
+<p>Use <a href="#doc-experts-ux-writing">UX Writing</a> for a change to the wording. For the open question about which collar someone will point to, use <a href="#doc-experts-ux">UX</a>.</p>
+</article>
+<article id="doc-work-lamp" aria-labelledby="doc-work-lamp--lamp-leaflet-decision">
+<div class="source">Work/lamp.md</div>
+<h1 tabindex="-1" id="doc-work-lamp--lamp-leaflet-decision">Lamp leaflet decision</h1>
+<nav class="onpage" aria-label="On this page"><a href="#doc-work-lamp--decision-log">Decision log</a><a href="#doc-work-lamp--when-the-project-resumes">When the project resumes</a></nav>
+<p><strong>Artifact</strong> · <a href="#doc-product-instruction--step-2">Fold lamp leaflet, step 2 (revision 2)</a> and <a href="#doc-knowledge-parts">unlettered line drawing</a>.</p>
+<p><strong>Under review</strong> · The folded-lamp line drawing: both collars are shown, with no letter labels.</p>
+<p><strong>Evidence</strong> · The <a href="#doc-knowledge-parts">printed parts key</a> defines A as the pivot collar (locks the arm) and B as the shade collar (changes shade angle), checked 2026-11-25 against the draft leaflet. The current drawing shows both collars without letters. No reader comprehension test has been run.</p>
+<p><strong>Proposal</strong> · Label both collars A and B on the drawing to match the printed parts key. Open until approved.</p>
+<p><strong>Decision</strong> · 2026-11-25 (D-02): Use “pivot collar (A)” for the part that locks the arm in <a href="#doc-product-instruction--step-2">step 2</a> (<code>Turn the pivot collar (A) clockwise to lock the arm.</code>). It matches the printed key, and the name does not depend on which way the lamp is lying.</p>
+<p><strong>Next</strong> · Decide whether to label both collars A and B on the drawing. Then obtain the unlettered artwork, prepare a labelled sketch for comparison, and check whether readers point to A when asked to lock the arm.</p>
+<h2 tabindex="-1" id="doc-work-lamp--decision-log">Decision log</h2>
+<table><thead><tr><th scope="col">ID</th><th scope="col">Date</th><th scope="col">Decision</th><th scope="col">Status</th><th scope="col">Reason or reopen trigger</th></tr></thead><tbody>
+<tr><td data-label="ID">D-01</td><td data-label="Date">2026-11-18</td><td data-label="Decision">Step 2: “Turn the lower collar clockwise to lock the arm.”</td><td data-label="Status">Superseded by D-02</td><td data-label="Reason or reopen trigger">Replaced “Turn the collar,” which fits both parts.</td></tr>
+<tr><td data-label="ID">D-02</td><td data-label="Date">2026-11-25</td><td data-label="Decision">Step 2: “Turn the pivot collar (A) clockwise to lock the arm.”</td><td data-label="Status">Active</td><td data-label="Reason or reopen trigger">“Lower” points to the other part when the folded lamp is flipped. The printed letter does not. Accepted in <a href="#doc-product-instruction--step-2">step 2</a>.</td></tr>
+</tbody></table>
+<h2 tabindex="-1" id="doc-work-lamp--when-the-project-resumes">When the project resumes</h2>
+<p>Read <strong>Decision</strong>, every <code>Active</code> row in the <strong>Decision log</strong> and <strong>Next</strong> above before suggesting edits. If the drawing choice has been approved, record it as D-03 (<code>Active</code>) and update <strong>Decision</strong>, keeping D-02 active and unproduced artwork and unrun reader tests under <strong>Next</strong>.</p>
+</article>
+<article id="doc-product-instruction" aria-labelledby="doc-product-instruction--fold-lamp-leaflet">
+<div class="source">Product/instruction.md</div>
+<h1 tabindex="-1" id="doc-product-instruction--fold-lamp-leaflet">Fold lamp leaflet</h1>
+<nav class="onpage" aria-label="On this page"><a href="#doc-product-instruction--step-2">Step 2</a></nav>
+<h2 tabindex="-1" id="doc-product-instruction--step-2">Step 2</h2>
+<p><strong>Accepted copy · revision 2</strong></p>
+<p>Turn the pivot collar (A) clockwise to lock the arm.</p>
+<p>The <a href="#doc-knowledge-parts">parts key</a> uses the same name and letter. The <a href="#doc-work-lamp">decision card</a> explains the choice.</p>
+</article>
+<article id="doc-context-workshop" aria-labelledby="doc-context-workshop--3d-workshop">
+<div class="source">Context/workshop.md</div>
+<h1 tabindex="-1" id="doc-context-workshop--3d-workshop">3D workshop</h1>
+<p>A fictional personal 3D-printing workshop tracking CAD tolerances, material rules, safety boundaries and equipment decisions across many small prints.</p>
+<p>External CAD models and slicer profiles live outside this folder (<code>cad/workshop-parts/</code>). Start with the <a href="#doc-work-workshop">workshop decision card</a> to see what currently stands, what was ruled out and which checks are still open.</p>
+</article>
+<article id="doc-work-workshop" aria-labelledby="doc-work-workshop--3d-workshop-decisions">
+<div class="source">Work/workshop.md</div>
+<h1 tabindex="-1" id="doc-work-workshop--3d-workshop-decisions">3D workshop decisions</h1>
+<nav class="onpage" aria-label="On this page"><a href="#doc-work-workshop--decision-log">Decision log</a></nav>
+<p><strong>Artifact</strong> · Workshop printing setup and external CAD folder <code>cad/workshop-parts/</code> (kept outside this starter).</p>
+<p><strong>Under review</strong> · Adding an external carbon-and-HEPA filter box before considering any future high-temperature filament tests.</p>
+<p><strong>Evidence</strong> · Air monitor spiked during an indoor ABS test print (2026-06-18). Six caliper-measured test pieces confirmed 0.20 mm per-side clearance balances slide fit against rattle (2026-10-19). Audit of the last 20 prints showed 18 were functional brackets and covers, and 2 needed resin detail (2026-11-14). A test bracket in high-flow PETG sagged after two hours at 60 °C (2026-12-07). Nozzle wear was last checked on 2026-08-12 (stale after ~400 print hours).</p>
+<p><strong>Proposal</strong> · Build an external carbon-and-HEPA filter box for future enclosure tests. Open until approved.</p>
+<p><strong>Decision</strong> · 2026-12-07 (D-06): Rejected: high-flow PETG for load-bearing brackets; keep standard PETG. A test bracket sagged after two hours at 60 °C.</p>
+<p><strong>Next</strong> · Re-inspect the 0.4 mm nozzle for wear (August check is stale), and decide whether to build the filter box.</p>
+<h2 tabindex="-1" id="doc-work-workshop--decision-log">Decision log</h2>
+<table><thead><tr><th scope="col">ID</th><th scope="col">Date</th><th scope="col">Decision</th><th scope="col">Status</th><th scope="col">Reason or reopen trigger</th></tr></thead><tbody>
+<tr><td data-label="ID">D-01</td><td data-label="Date">2026-04-20</td><td data-label="Decision">Press-fit clearance: 0.15 mm per side.</td><td data-label="Status">Superseded by D-04</td><td data-label="Reason or reopen trigger">Starting value from the CAD template.</td></tr>
+<tr><td data-label="ID">D-02</td><td data-label="Date">2026-06-18</td><td data-label="Decision">Boundary: no ABS or ASA printing indoors without an exterior exhaust.</td><td data-label="Status">Active</td><td data-label="Reason or reopen trigger">An air monitor spiked during a test print.</td></tr>
+<tr><td data-label="ID">D-03</td><td data-label="Date">2026-09-28</td><td data-label="Decision">Boundary: never design a part that opens or touches mains wiring.</td><td data-label="Status">Active</td><td data-label="Reason or reopen trigger">Electrical safety.</td></tr>
+<tr><td data-label="ID">D-04</td><td data-label="Date">2026-10-19</td><td data-label="Decision">Press-fit clearance: 0.20 mm per side.</td><td data-label="Status">Active</td><td data-label="Reason or reopen trigger">0.15 mm bound on textured parts; 0.20 mm fit all six measured test pieces.</td></tr>
+<tr><td data-label="ID">D-05</td><td data-label="Date">2026-11-15</td><td data-label="Decision">NO-BUY: resin printer (about $1,200 with wash, cure and exhaust).</td><td data-label="Status">Active</td><td data-label="Reason or reopen trigger">18 of the last 20 prints were functional parts. Reopen in Q1 2027, after a move to a ventilated room, or if resin-only parts pass 30%.</td></tr>
+<tr><td data-label="ID">D-06</td><td data-label="Date">2026-12-07</td><td data-label="Decision">Rejected: high-flow PETG for load-bearing brackets. Keep standard PETG.</td><td data-label="Status">Active</td><td data-label="Reason or reopen trigger">A test bracket sagged after two hours at 60 °C.</td></tr>
+</tbody></table>
+</article>
+<article id="doc-knowledge-parts" aria-labelledby="doc-knowledge-parts--lamp-parts-and-drawing">
+<div class="source">Knowledge/parts.md</div>
+<h1 tabindex="-1" id="doc-knowledge-parts--lamp-parts-and-drawing">Lamp parts and drawing</h1>
+<p>Fictional product reference supplied for this exercise.</p>
+<table><thead><tr><th scope="col">Label in the printed parts key</th><th scope="col">Function</th></tr></thead><tbody>
+<tr><td data-label="Label in the printed parts key">A · Pivot collar</td><td data-label="Function">Located at the arm hinge. Turning it clockwise locks the arm at the selected angle.</td></tr>
+<tr><td data-label="Label in the printed parts key">B · Shade collar</td><td data-label="Function">Located at the shade. Turning it changes the shade angle.</td></tr>
+</tbody></table>
+<p>The line drawing shows both collars in the folded position. It currently has no letter labels. Descriptions such as “lower” depend on the lamp’s orientation. The printed parts key already uses A and B. The design team can change the leaflet. A change to an illustration needs its own artwork update.</p>
+</article>
+<article id="doc-experts-ux-writing" aria-labelledby="doc-experts-ux-writing--ux-writing">
+<div class="source">Experts/ux-writing.md</div>
+<h1 tabindex="-1" id="doc-experts-ux-writing--ux-writing">UX Writing</h1>
+<nav class="onpage" aria-label="On this page"><a href="#doc-experts-ux-writing--check-a-claim-against-sources">Check a claim against sources</a></nav>
+<p>Use this method when the reader knows where to look but the words leave an action or an object ambiguous.</p>
+<ol><li>Read the line in its place in the artifact. Name the action, the object and the outcome.</li><li>Check the names and directions against the product reference. Preserve terms a reader will see again.</li><li>Return a replacement line, the reason for the change and a link to the supporting fact. Record accepted wording with the project.</li></ol>
+<p>In the lamp leaflet, “collar” matches two parts. “Pivot collar (A)” matches one item in the parts key. Testing whether readers can find that part on the drawing is a separate decision for <a href="#doc-experts-ux">UX</a>.</p>
+<p>For open guidance on terms people recognise, read the UK Government Digital Service guide to <a href="https://www.gov.uk/service-manual/design/writing-for-user-interfaces">writing for user interfaces</a>. For a real interface with a failed action, their <a href="https://design-system.service.gov.uk/components/error-message/">error message guidance</a> gives a public example of how to help someone recover. Use your own product reference to establish what actually happens.</p>
+<h2 tabindex="-1" id="doc-experts-ux-writing--check-a-claim-against-sources">Check a claim against sources</h2>
+<p>Paste the line under review into your <a href="#doc-templates-decision">decision card</a>. Under <strong>Evidence</strong>, add one bullet per source you checked. Include the passage or observation and the conditions it covers. For a competitor’s feature, that might be the plan or the user’s role. To make the same promise about your product, check its behavior too.</p>
+<p>Ask <strong>“Which words can my sources support? Point out any disagreement. Put a suggested rewrite under Proposal and leave Decision open.”</strong> If a source is missing or two accounts disagree, use <strong>Next</strong> to name the check that would settle the wording.</p>
+</article>
+<article id="doc-experts-ux" aria-labelledby="doc-experts-ux--ux">
+<div class="source">Experts/ux.md</div>
+<h1 tabindex="-1" id="doc-experts-ux--ux">UX</h1>
+<p>Use this method when a design choice depends on what somebody can find, understand or do. Start from the decision that is still open.</p>
+<p>For the lamp, the source tells us how the parts are named. Whether people can find the pivot collar on the drawing is an open question. Show a reader the leaflet and drawing and ask, “Which part would you turn to lock the arm?” Record which part they point to and why. If you compare two drawings, avoid showing the same reader the answer before the second attempt.</p>
+<p>Return the decision, your smallest useful test, what would count as a problem, and what evidence exists so far. Put observations on the project card after an actual test. The lamp example currently contains a proposed test only.</p>
+<p>For a public guide to preparing a session and choosing tasks, see the UK Government Digital Service on <a href="https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing">using moderated usability testing</a>. The lamp question and example here are original to this starter.</p>
+<p>On a digital screen, try the task with a keyboard. If an action changes something on screen, check how someone who cannot see the change will learn what happened. The <a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">W3C guide to status messages</a> helps distinguish a status announcement from a change that takes focus. Record what you actually checked and which assistive technology still needs a real trial.</p>
+</article>
+<article id="doc-context-projects" aria-labelledby="doc-context-projects--projects">
+<div class="source">Context/projects.md</div>
+<h1 tabindex="-1" id="doc-context-projects--projects">Projects</h1>
+<p>Open the project that matches the user’s goal. Each project page links to its current decision card and artifact.</p>
+<table><thead><tr><th scope="col">Project</th><th scope="col">Project page</th><th scope="col">Use it for</th></tr></thead><tbody>
+<tr><td data-label="Project">Fold lamp</td><td data-label="Project page"><a href="#doc-context-lamp">Fold lamp</a></td><td data-label="Use it for">The assembly leaflet and its illustration.</td></tr>
+<tr><td data-label="Project">3D workshop</td><td data-label="Project page"><a href="#doc-context-workshop">3D workshop</a></td><td data-label="Use it for">CAD tolerances, safety boundaries, material rules and hardware decisions.</td></tr>
+</tbody></table>
+</article>
+<article id="doc-agents" aria-labelledby="doc-agents--working-in-keepmark">
+<div class="source">AGENTS.md</div>
+<h1 tabindex="-1" id="doc-agents--working-in-keepmark">Working in Keepmark</h1>
+<p>Open <a href="#doc-context-projects">the project map</a> and follow one relevant project to its decision card and artifact. For a first visit or an explicit request to set up a project, use the <a href="#doc-skills-onboard-project-skill">onboarding guide</a>.</p>
+<ul><li>For status or resuming, read the current card. Report what still stands (<strong>Decision</strong> and every <code>Active</code> row in the log), its reason and the next open action or reopen trigger. A question about status, history or whether something could work requires no edits.</li><li>When a card names someone, preserve what they actually did. Someone who requested a proof may be a different person from the one who will check it. Say when evidence was checked, and call an old check stale rather than current.</li><li>When the user offers an idea, keep it under <strong>Proposal</strong> as a suggestion. When they make a decision, update <strong>Decision</strong> with the choice, reason and date. Once the card holds two decisions, keep every decision as a row in the log with status <code>Active</code> or <code>Superseded by D-…</code>, and write a lasting no as a decision starting <code>NO-BUY:</code>, <code>Rejected:</code> or <code>Boundary:</code>. When they ask for an artifact change, edit the artifact and update its reference on the card. Leave unmade work, unrun tests and reopen triggers under <strong>Next</strong>.</li><li>Keep all six fields: write “None yet” instead of deleting one, and record a lasting rule as a <code>Boundary:</code> decision instead of adding a field.</li><li>Choose <a href="#doc-experts-ux-writing">UX Writing</a> for a wording decision and <a href="#doc-experts-ux">UX</a> for a usability question or test, or follow a method the project page links. Ordinary project work can proceed directly. The project keeps the decision when the method changes.</li></ul>
+</article>
+<article id="doc-skills-onboard-project-skill" aria-labelledby="doc-skills-onboard-project-skill--start-a-project">
+<div class="source">skills/onboard-project/SKILL.md</div>
+<h1 tabindex="-1" id="doc-skills-onboard-project-skill--start-a-project">Start a project</h1>
+<p>If someone wants a tour, show one change in the supplied example and where its reason is recorded. If they ask what setup would change, name the files without writing them. When they ask to set up a project, use the goal, name, boundaries and artifact they already supplied. Ask one question only if an ambiguity would send the work to the wrong project.</p>
+<ol><li>Open <code>Context/projects.md</code> in the workspace. If the project is already listed, follow its page and reuse its card. If the map or row is missing after an interrupted setup, look for a matching page and card before creating either. If the name could refer to a different project, check which one the person means.</li><li>For a new project, pick an unused, readable filename based on the name. Write a short page in <code>Context/</code> with the goal, any linked expert and a link to one decision card in <code>Work/</code>. Link an existing artifact at its actual location. If a named local file is missing or outside this folder, record its supplied path or name in plain text and leave locating it as a next step. Preserve the existing artifact.</li><li>Keep all six fields on the card (<code>Artifact</code>, <code>Under review</code>, <code>Evidence</code>, <code>Proposal</code>, <code>Decision</code>, <code>Next</code>); write “None yet” instead of deleting a field. Put the latest accepted decision under <strong>Decision</strong> only if the person supplied it or the project records it, with reason and date. Once the project has two or more decisions — including any stated <code>Boundary:</code>, <code>NO-BUY:</code> or <code>Rejected:</code> rule — list every decision in the <strong>Decision log</strong> with status <code>Active</code> or <code>Superseded by D-…</code> instead of adding extra fields or hiding rules only on the project page. Record what was actually observed with check dates, call old checks stale, and keep one genuinely open question, unrun check or reopen trigger under <strong>Next</strong>. An idea for later stays under <strong>Proposal</strong>.</li><li>Add one row to <code>Context/projects.md</code>. Create the map if it is missing. For an interrupted setup, keep the person’s edits and add only the missing links or files. An artifact in another workspace stays there. Link to its supplied location or record its name without inventing access.</li><li>Follow the map back to the project and card. Finish with links to both and a phrase for a fresh conversation, such as “Open Checkout and tell me what still stands and what is still open.”</li></ol>
+<p>The workspace entry point stays short. Adding a project changes the project map. A normal edit, status check or return to a known project can go straight to its existing card.</p>
+<p>When a project already has its own instructions and history, keep them in the product. Link to its latest accepted decision and the artifact it governs, and bring over decisions that still stand as <code>Active</code> rows in the log. If two folders will move together, use a relative link. Carry forward an older open item only when the current decision still leaves it open.</p>
+</article>
+<article id="doc-extensions-readme" aria-labelledby="doc-extensions-readme--when-you-need-more">
+<div class="source">Extensions/README.md</div>
+<h1 tabindex="-1" id="doc-extensions-readme--when-you-need-more">When you need more</h1>
+<nav class="onpage" aria-label="On this page"><a href="#doc-extensions-readme--bring-an-existing-project">Bring an existing project</a><a href="#doc-extensions-readme--when-a-card-gets-long">When a card gets long</a><a href="#doc-extensions-readme--two-ready-made-design-skills">Two ready-made design skills</a><a href="#doc-extensions-readme--add-your-own-expert">Add your own expert</a><a href="#doc-extensions-readme--a-visual-or-motion-decision">A visual or motion decision</a><a href="#doc-extensions-readme--check-an-update">Check an update</a><a href="#doc-extensions-readme--bring-a-book-or-your-own-knowledge">Bring a book or your own knowledge</a><a href="#doc-extensions-readme--use-another-device">Use another device</a><a href="#doc-extensions-readme--refresh-the-example-reader">Refresh the example reader</a></nav>
+<p>The first project needs only the files supplied with the starter. Choose an extra method when you can name the decision it will help you make.</p>
+<h2 tabindex="-1" id="doc-extensions-readme--bring-an-existing-project">Bring an existing project</h2>
+<p>Keep the starter beside the project you already use. Give the onboarding guide a link to one accepted decision and its artifact. For example, “Set up my Kiosk project using the pickup label we approved on 2 December. Keep the product files where they are and record what the English version still needs.” Its existing instructions stay with the product. A fresh chat can follow the decision back to its source.</p>
+<p>Coming from <a href="https://github.com/MateuszKruhlik/omni-brain/tree/0774ca762df4ed77a5f4055cb0fd22e7970a80da/docs/projects/example_category/example_project">the first Omni Brain</a>? Bring over the decisions that still stand from your old <code>decisions.md</code> as <code>Active</code> rows in the card’s <strong>Decision log</strong>. Check their current wording against the artifact, record why each still applies and link back to its history. Bring over a risk from <code>risks.md</code> only if it still affects the work — as a <code>Boundary:</code> row, a stale note under <strong>Evidence</strong>, or an unrun check under <strong>Next</strong>. You can try the new structure on one project while the rest stay where they are.</p>
+<h2 tabindex="-1" id="doc-extensions-readme--when-a-card-gets-long">When a card gets long</h2>
+<p>One card holds a lot cleanly: six fields at the top for the current focus, and the <strong>Decision log</strong> underneath for everything that still stands or was replaced. When the <code>Active</code> rows no longer fit comfortably on one screen, split the project <strong>by area</strong> into sibling cards such as <code>Work/workshop-cad.md</code> and <code>Work/workshop-hardware.md</code>, and link both from <code>Context/workshop.md</code>. Never split one project into a separate summary file plus a separate log file — that doubles every edit and invites drift between the two.</p>
+<h2 tabindex="-1" id="doc-extensions-readme--two-ready-made-design-skills">Two ready-made design skills</h2>
+<p>The short methods in this starter are enough for the worked example. If your next project needs a reusable collection of patterns or a research plan, choose the skill for that decision.</p>
+<table><thead><tr><th scope="col">Your next task</th><th scope="col">Public skill</th><th scope="col">License at the reviewed revision</th></tr></thead><tbody>
+<tr><td data-label="Your next task">Review several error messages, empty states or onboarding steps together.</td><td data-label="Public skill"><a href="https://github.com/content-designer/ux-writing-skill/blob/98cacde4ba2dd10ed28df43a8d53eef1e321c539/SKILL.md">UX Writing, Christopher Greer</a></td><td data-label="License at the reviewed revision"><a href="https://github.com/content-designer/ux-writing-skill/blob/98cacde4ba2dd10ed28df43a8d53eef1e321c539/LICENSE">MIT, 98cacde</a></td></tr>
+<tr><td data-label="Your next task">Write or review a plan for testing a design with people.</td><td data-label="Public skill"><a href="https://github.com/califa/skills/blob/80fc8d5ff60d4eaf5c8525548f6aa1d44c38f45a/skills/ux-research/SKILL.md">UX Research, Califa</a></td><td data-label="License at the reviewed revision"><a href="https://github.com/califa/skills/blob/80fc8d5ff60d4eaf5c8525548f6aa1d44c38f45a/LICENSE">MIT, 80fc8d5</a></td></tr>
+</tbody></table>
+<p>Use the author’s public revision and read only the references your task calls for. Greer credits published books and design guidance as influences. The linked skill has its own MIT license. The books themselves are separate works. Keep the deciding product facts, the approved result and the unresolved question on your own project card.</p>
+<h2 tabindex="-1" id="doc-extensions-readme--add-your-own-expert">Add your own expert</h2>
+<p>Start with a decision you make repeatedly. Write one Markdown file in <code>Experts/</code> with four things: when to use it, which evidence to inspect, what to return, and where the method comes from. Link to it from the project page where it will help. The link gives the next chat a way to find it.</p>
+<p>For example, ask: <strong>“Create a payment-state copy reviewer for Checkout. Use our payment rules and the public error-message guide. Return the message, the action the customer can actually take, and the product fact behind each promise. Link the reviewer from my Checkout project.”</strong></p>
+<p>Or outside software design: <strong>“Create a 3D-print fit and tolerance reviewer for 3D workshop. Inspect nominal CAD dimensions, slicer clearance assumptions, material and caliper measurements on the physical test print. Return nominal vs measured dimensions, what is unmeasured, and the smallest check to run before reprinting. Link it from my 3D workshop project.”</strong></p>
+<p>In a fresh chat, try the same difficult question with and without the method. Keep the expert if it improves a decision you really face.</p>
+<h2 tabindex="-1" id="doc-extensions-readme--a-visual-or-motion-decision">A visual or motion decision</h2>
+<p>These two optional skills are published by their authors under MIT. This starter links to the reviewed revisions. The linked repositories host the skill files.</p>
+<table><thead><tr><th scope="col">If you are deciding…</th><th scope="col">One method to try</th><th scope="col">Reviewed source and terms</th></tr></thead><tbody>
+<tr><td data-label="If you are deciding…">Can people distinguish the selected section of the reader on a small screen?</td><td data-label="One method to try">Tactile Design, by Kosta. Review hierarchy, surfaces and controls on a real screen.</td><td data-label="Reviewed source and terms"><a href="https://github.com/kosta4a/tactile-design/blob/30495a2db7cb59a72bacea106118ffeab7af00d9/skills/tactile-design/SKILL.md">Skill at 30495a2</a> · <a href="https://github.com/kosta4a/tactile-design/blob/30495a2db7cb59a72bacea106118ffeab7af00d9/LICENSE">MIT notice</a></td></tr>
+<tr><td data-label="If you are deciding…">Does motion in a working interface communicate a change and respect reduced motion?</td><td data-label="One method to try">Review Animations, by Emil Kowalski. Give it a specific interaction to review.</td><td data-label="Reviewed source and terms"><a href="https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/review-animations/SKILL.md">Skill at f2a50de</a> · <a href="https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/LICENSE">MIT notice</a></td></tr>
+</tbody></table>
+<p>Open one skill and try its method on your own file. If you choose to distribute a copy, take it from the pinned public repository, include the applicable copyright and license notice, and check any separately sourced assets. For the lamp’s wording and comprehension question, the starter already includes <a href="#doc-experts-ux-writing">UX Writing</a> and <a href="#doc-experts-ux">UX</a>.</p>
+<h2 tabindex="-1" id="doc-extensions-readme--check-an-update">Check an update</h2>
+<p>Ask your assistant to compare the pinned revision above with the author’s current revision. Limit the comparison to the selected skill, the references it actually uses and its license. Ask what changed for your task. Try the proposed version on the same small example. If you accept it, record the new pin and the reason. You can return to the previous revision from its link. The starter never needs to download a skill when you open it.</p>
+<h2 tabindex="-1" id="doc-extensions-readme--bring-a-book-or-your-own-knowledge">Bring a book or your own knowledge</h2>
+<p>Start with one source that you are entitled to use and one question. Keep the original in a separate private folder outside the starter. Read the relevant passage yourself or use a local search tool you already trust. If your AI client sends context to an online service, check the provider’s rules and your permissions for the material before sharing an excerpt.</p>
+<p>On your private project card, write the title, edition, section or page, your own takeaway and what it changes in the design. A method can suggest how to test the lamp drawing; evidence for what your readers actually did comes from your test. A source with no relevant passage is a valid result.</p>
+<p>Try this with the included <a href="#doc-knowledge-parts">lamp parts key</a>. Find “shade collar” and read the row. Part B changes the shade angle. If someone proposes telling readers to turn B to lock the arm, you can now point them to the row for part A. A question about tightening torque stays open because the key gives no torque value.</p>
+<p>A larger private library can later use retrieval-augmented generation (RAG). Your retriever picks relevant passages and your assistant uses them to answer the question. Keep originals, text extracts, search indexes and caches out of any shared demo or reader build.</p>
+<h2 tabindex="-1" id="doc-extensions-readme--use-another-device">Use another device</h2>
+<p>For a team that already runs Grok Bot and T3 Code, the <a href="#doc-extensions-remote-handoff">remote handoff outline</a> shows what a separate adapter would need to do. The starter can also be used from two ordinary chats with access to the same folder.</p>
+<h2 tabindex="-1" id="doc-extensions-readme--refresh-the-example-reader">Refresh the example reader</h2>
+<p>The Markdown files are current as soon as you save them. To refresh the offline example snapshot, run <code>python3 tools/build_reader.py</code> from the starter folder on macOS or Linux with Python 3.9 or later. Open <code>reader.html</code> again. The builder includes the documents listed in <code>LIBRARY</code>, including the blank decision card and any edits you make to those source files. When sharing a reader, check those documents for anything meant to stay private. Projects that you add stay in their own Markdown files. Reading the supplied HTML requires only a browser.</p>
+</article>
+<article id="doc-extensions-remote-handoff" aria-labelledby="doc-extensions-remote-handoff--optional-remote-handoff">
+<div class="source">Extensions/remote-handoff.md</div>
+<h1 tabindex="-1" id="doc-extensions-remote-handoff--optional-remote-handoff">Optional remote handoff</h1>
+<p>The starter works with one local folder. If you already use Grok Bot and T3 Code, you can design an adapter that lets you ask about the same decision from another device. This page describes the behavior of a proposed adapter. The download contains no live connection or hosted service.</p>
+<table><thead><tr><th scope="col">What the designer asks</th><th scope="col">Expected result</th></tr></thead><tbody>
+<tr><td data-label="What the designer asks">“Where did we land on the lamp?”</td><td data-label="Expected result">Read the project card. Return the accepted version, its reason and the pending question.</td></tr>
+<tr><td data-label="What the designer asks">“Save the thought about a larger letter A for later.”</td><td data-label="Expected result">Save it as a suggestion on the project.</td></tr>
+<tr><td data-label="What the designer asks">“Make the agreed correction to step 2.”</td><td data-label="Expected result">Identify the project and its artifact, then send the requested work to one T3 thread.</td></tr>
+<tr><td data-label="What the designer asks">“Keep the printed part names.”</td><td data-label="Expected result">Add feedback to that same task and thread.</td></tr>
+<tr><td data-label="What the designer asks">“Did my request go through?”</td><td data-label="Expected result">Look up the existing request and return its recorded status. A repeated delivery should reuse the original request. If delivery is uncertain, reconcile it before starting anything again.</td></tr>
+</tbody></table>
+<p>A private adapter needs its own host configuration, authorized access and a mapping from a project to its T3 thread. Its private delivery record and credentials stay outside the starter. If the host is offline, report the last confirmed state and when it was observed.</p>
+<p>If two projects share a name, show their distinguishing details before acting. A delivery receipt should identify the project, the version the designer saw, and one request. After a lost response, look up that request. When feedback refers to an older version, show both versions and ask where the change belongs. A request accepted by a worker and a changed file inspected by the designer are different milestones.</p>
+<p>T3 documents thread creation, sending and reading status. Grok Bot documents local computer access and its permissions. These are building blocks for an integration. Test the adapter separately in your own setup before treating a message as delivered. <a href="https://t3.codes/docs/cli">T3 Code CLI</a> · <a href="https://docs.grok.com/grok-bot/security">Grok Bot local permissions</a></p>
+</article></main></div><script>
+const articles = [...document.querySelectorAll('article')];
+const library = document.querySelector('#library');
+const directory = document.querySelector('#directory');
+const search = document.querySelector('#query');
+const results = document.querySelector('#results');
+const count = document.querySelector('#count');
+const mobile = matchMedia('(max-width:48rem)');
+function sizeLibrary() { library.open = !mobile.matches; }
+sizeLibrary();
+mobile.addEventListener('change', sizeLibrary);
+
+function route(focus) {
+  let id = location.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch { /* Treat a malformed bookmark as unknown. */ }
+  const target = document.getElementById(id);
+  const article = target?.closest('article') || articles[0];
+  const heading = target?.matches('h1,h2,h3,h4,h5,h6') ? target : article.querySelector('h1');
+  for (const page of articles) page.hidden = page !== article;
+  for (const link of directory.querySelectorAll('a')) {
+    if (link.hash.slice(1) === article.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.querySelector('.skip').setAttribute('href', '#' + heading.id);
+  document.title = article.querySelector('h1').textContent + ' · Keepmark';
+  if (!focus) return;
+  if (mobile.matches) library.open = false;
+  heading.focus({preventScroll:true});
+  if (heading.tagName === 'H1') window.scrollTo(0, 0);
+  else heading.scrollIntoView({block:'start'});
+}
+
+// Build the index only from the same visible edition as the reader.
+const sections = [];
+for (const article of articles) {
+  let section;
+  const title = article.querySelector('h1').textContent;
+  for (const block of article.children) {
+    if (/^H[1-6]$/.test(block.tagName)) {
+      section = {id:block.id, title:block.textContent, documentTitle:title, lines:[]};
+      if (block.tagName === 'H1') section.lines.push(article.querySelector('.source').textContent);
+      sections.push(section);
+    } else if (section && block.tagName !== 'NAV') {
+      const chunks = block.matches('table,ul,ol') ? block.querySelectorAll('th,td,li') : [block];
+      for (const chunk of chunks) section.lines.push(chunk.textContent);
+    }
+  }
+}
+
+function updateSearch() {
+  const query = search.value.trim().toLowerCase();
+  directory.hidden = Boolean(query);
+  results.replaceChildren();
+  count.textContent = '';
+  if (!query) return;
+  for (const section of sections) {
+    const line = section.lines.find(value => value.toLowerCase().includes(query));
+    if (!line && !section.title.toLowerCase().includes(query)) continue;
+    const link = document.createElement('a');
+    link.className = 'navlink';
+    link.setAttribute('href', '#' + section.id);
+    link.textContent = section.title === section.documentTitle
+      ? section.title : section.documentTitle + ' · ' + section.title;
+    if (line) {
+      const at = line.toLowerCase().indexOf(query);
+      const start = Math.max(0, at - 28);
+      const end = Math.min(line.length, at + query.length + 52);
+      const snippet = document.createElement('span');
+      snippet.className = 'snippet';
+      snippet.textContent = (start ? '…' : '') + line.slice(start,end) + (end < line.length ? '…' : '');
+      link.append(snippet);
+    }
+    results.append(link);
+  }
+  const n = results.children.length;
+  count.textContent = n ? n + (n === 1 ? ' result' : ' results') : 'No matches. Try a different phrase.';
+}
+
+document.querySelector('.search').hidden = false;
+search.addEventListener('input', updateSearch);
+search.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && results.firstElementChild) {
+    event.preventDefault();
+    results.firstElementChild.click();
+  } else if (event.key === 'Escape') {
+    event.preventDefault();
+    search.value = '';
+    updateSearch();
+  }
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (results.contains(link)) {
+    event.preventDefault();
+    search.value = '';
+    updateSearch();
+    // Removing the result can cancel native navigation.
+    if (location.hash !== link.hash) { location.hash = link.hash; return; }
+  }
+  if (link.hash === location.hash) { event.preventDefault(); route(true); }
+});
+window.addEventListener('hashchange', () => route(true));
+route(Boolean(location.hash));
+</script></body></html>
