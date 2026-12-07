@@ -6,7 +6,11 @@ The first project needs only the files supplied with the starter. Choose an extr
 
 Keep the starter beside the project you already use. Give the onboarding guide a link to one accepted decision and its artifact. For example, “Set up my Kiosk project using the pickup label we approved on 2 December. Keep the product files where they are and record what the English version still needs.” Its existing instructions stay with the product. A fresh chat can follow the decision back to its source.
 
-Coming from [the first Omni Brain](https://github.com/MateuszKruhlik/omni-brain/tree/0774ca762df4ed77a5f4055cb0fd22e7970a80da/docs/projects/example_category/example_project)? Start with one choice from your old `decisions.md`. Check its current wording against the artifact, record why it still applies and link back to its history. Bring over a risk from `risks.md` only if it still affects this choice. You can try the new structure on one decision while the rest of the project stays where it is.
+Coming from [the first Omni Brain](https://github.com/MateuszKruhlik/omni-brain/tree/0774ca762df4ed77a5f4055cb0fd22e7970a80da/docs/projects/example_category/example_project)? Bring over the decisions that still stand from your old `decisions.md` as `Active` rows in the card’s **Decision log**. Check their current wording against the artifact, record why each still applies and link back to its history. Bring over a risk from `risks.md` only if it still affects the work — as a `Boundary:` row, a stale note under **Evidence**, or an unrun check under **Next**. You can try the new structure on one project while the rest stay where they are.
+
+## When a card gets long
+
+One card holds a lot cleanly: six fields at the top for the current focus, and the **Decision log** underneath for everything that still stands or was replaced. When the `Active` rows no longer fit comfortably on one screen, split the project **by area** into sibling cards such as `Work/workshop-cad.md` and `Work/workshop-hardware.md`, and link both from `Context/workshop.md`. Never split one project into a separate summary file plus a separate log file — that doubles every edit and invites drift between the two.
 
 ## Two ready-made design skills
 
@@ -23,7 +27,11 @@ Use the author’s public revision and read only the references your task calls 
 
 Start with a decision you make repeatedly. Write one Markdown file in `Experts/` with four things: when to use it, which evidence to inspect, what to return, and where the method comes from. Link to it from the project page where it will help. The link gives the next chat a way to find it.
 
-For example, ask: **“Create a payment-state copy reviewer for Checkout. Use our payment rules and the public error-message guide. Return the message, the action the customer can actually take, and the product fact behind each promise. Link the reviewer from my Checkout project.”** In a fresh chat, try the same difficult message with and without the method. Keep the expert if it improves a decision you really face.
+For example, ask: **“Create a payment-state copy reviewer for Checkout. Use our payment rules and the public error-message guide. Return the message, the action the customer can actually take, and the product fact behind each promise. Link the reviewer from my Checkout project.”**
+
+Or outside software design: **“Create a 3D-print fit and tolerance reviewer for 3D workshop. Inspect nominal CAD dimensions, slicer clearance assumptions, material and caliper measurements on the physical test print. Return nominal vs measured dimensions, what is unmeasured, and the smallest check to run before reprinting. Link it from my 3D workshop project.”**
+
+In a fresh chat, try the same difficult question with and without the method. Keep the expert if it improves a decision you really face.
 
 ## A visual or motion decision
 

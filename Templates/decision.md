@@ -1,17 +1,20 @@
-# Your first design decision
+# Your first decision
 
-**Artifact** · [Project and screen, file or link]
+**Artifact** · [The file, screen, system or plan this card is about, with a link]
 
-**Under review** · [Exact words or observed behavior]
+**Under review** · [What is being questioned now: the exact words, behavior, setup or option]
 
-**Evidence** · Unchecked. (Optional — add sources, notes or observations.)
+**Evidence** · Unchecked. (Optional — add what you observed or read, and when you checked it.)
 
 **Proposal** · [Suggested change, open until approved]
 
-**Decision** · Open until I approve a version.
+**Decision** · Open until I approve one. (Write the choice, the reason and the date.)
 
-**Next** · [One open question, change or test]
+**Next** · [One open question, unrun check, or what would reopen this]
 
-## How the decision changed (optional)
+## Decision log
 
-Add a short table here only when a choice changes and you want to remember what you ruled out.
+When a second decision arrives, list every decision here, one choice per row, and keep the latest in **Decision**. Status is `Active` (it still stands, including a no) or `Superseded by D-02`. Start a lasting no with `NO-BUY:`, `Rejected:` or `Boundary:`.
+
+| ID | Date | Decision | Status | Reason or reopen trigger |
+| --- | --- | --- | --- | --- |

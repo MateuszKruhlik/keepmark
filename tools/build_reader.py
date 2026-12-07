@@ -20,6 +20,7 @@ CARD_TEMPLATE = "Templates/decision.md"
 LIBRARY = {
     "Start here": ("README.md", CARD_TEMPLATE),
     "Lamp project": ("Context/lamp.md", "Work/lamp.md", "Product/instruction.md"),
+    "Workshop project": ("Context/workshop.md", "Work/workshop.md"),
     "Reference & methods": ("Knowledge/parts.md", "Experts/ux-writing.md", "Experts/ux.md"),
     "Workspace": ("Context/projects.md", "AGENTS.md", "skills/onboard-project/SKILL.md"),
     "Extensions": ("Extensions/README.md", "Extensions/remote-handoff.md"),
@@ -29,7 +30,7 @@ PUBLIC_URLS = {
     "https://github.com/topics/product-design",
     "https://github.com/topics/decision-log",
     "https://github.com/topics/markdown-template",
-    "https://github.com/topics/ux-writing",
+    "https://github.com/topics/agents-md",
     "https://github.com/MateuszKruhlik/omni-brain/commit/e55c6cbb587af8416ac1e31c1bd7186cbf57f724",
     "https://github.com/MateuszKruhlik/omni-brain/tree/0774ca762df4ed77a5f4055cb0fd22e7970a80da/docs/projects/example_category/example_project",
     "https://www.gov.uk/service-manual/design/writing-for-user-interfaces",
@@ -227,7 +228,8 @@ def render(doc, documents):
         elif kind == "table":
             header, *rows = value
             cells = "".join(f'<th scope="col">{inline(text)}</th>' for text in header)
-            body.append(f"<table><thead><tr>{cells}</tr></thead><tbody>")
+            table_tag = '<table class="empty">' if not rows else "<table>"
+            body.append(f"{table_tag}<thead><tr>{cells}</tr></thead><tbody>")
             for row in rows:
                 if len(row) != len(header):
                     raise ValueError(f"Inconsistent table columns in {doc.path}")
@@ -303,10 +305,13 @@ code {font-size:.9em}
   main {padding:1.6rem 1.25rem 3rem} article {font-size:1.09rem}
 }
 @media(max-width:36rem) {
-  table,tbody,tr,td {display:block} thead {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
-  tr {padding:.55rem .8rem; border:1px solid var(--line); margin:.6rem 0; border-radius:.3rem}
-  td {padding:.35rem 0; border:0} td::before {content:attr(data-label); display:block; font-size:.78rem;
+  table:not(.empty),table:not(.empty) tbody,table:not(.empty) tr,table:not(.empty) td {display:block}
+  table:not(.empty) thead {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+  table:not(.empty) tr {padding:.55rem .8rem; border:1px solid var(--line); margin:.6rem 0; border-radius:.3rem}
+  table:not(.empty) td {padding:.35rem 0; border:0}
+  table:not(.empty) td::before {content:attr(data-label); display:block; font-size:.78rem;
     color:var(--muted); font-weight:650}
+  table.empty {display:block; overflow-x:auto}
 }
 """
 

@@ -16,6 +16,7 @@ import unittest
 
 GENERATOR = Path(__file__).with_name("build_reader.py").absolute()
 SOURCES = ("README.md", "AGENTS.md", "Context/lamp.md", "Work/lamp.md", "Product/instruction.md",
+           "Context/workshop.md", "Work/workshop.md",
            "Knowledge/parts.md", "Experts/ux.md", "Experts/ux-writing.md", "Context/projects.md",
            "skills/onboard-project/SKILL.md", "Extensions/README.md", "Extensions/remote-handoff.md",
            "Templates/decision.md")
@@ -112,6 +113,8 @@ class ReaderTests(unittest.TestCase):
         self.assertIn("#doc-extensions-remote-handoff", page.article_links["doc-extensions-readme"])
         self.assertIn("#doc-work-lamp", page.article_links["doc-context-lamp"])
         self.assertIn("#doc-product-instruction--step-2", page.article_links["doc-work-lamp"])
+        self.assertIn("#doc-work-workshop", page.article_links["doc-context-workshop"])
+        self.assertIn("#doc-work-workshop", page.article_links["doc-readme"])
         self.assertNotIn(str(self.root).encode(), original)
         instruction = self.root / "Product/instruction.md"
         source = instruction.read_bytes()
@@ -184,7 +187,7 @@ class ReaderTests(unittest.TestCase):
         base = "https://github.com/topics/"
         topics = [href for href in page.article_links["doc-readme"] if href.startswith(base)]
         self.assertCountEqual(topics, [base + slug for slug in
-                                       ("product-design", "decision-log", "markdown-template", "ux-writing")])
+                                       ("decision-log", "markdown-template", "agents-md", "product-design")])
         blocks = re.findall(r"^```text[ \t]*\n(.*?)\n```[ \t]*$", source, re.MULTILINE | re.DOTALL)
         self.assertEqual(len(blocks), 2)
         self.assertEqual(len(blocks), len(re.findall(r"^```text[ \t]*$", source, re.MULTILINE)))
@@ -198,11 +201,42 @@ class ReaderTests(unittest.TestCase):
             rel = line.split("-- ", 1)[1].split()[0]
             self.assertTrue((self.root / rel).exists(), f"Missing path from README tree: {rel}")
 
-    def test_lamp_card_matches_template_fields(self):
-        for rel in ("Templates/decision.md", "Work/lamp.md"):
+    def test_cards_match_template_fields_and_two_state_decision_logs(self):
+        for rel in ("Templates/decision.md", "Work/lamp.md", "Work/workshop.md"):
             text = (self.root / rel).read_text()
             found = re.findall(r"^\*\*([^*]+)\*\* · ", text, re.MULTILINE)
             self.assertEqual(tuple(found), CARD_FIELDS, rel)
+
+        def parse_log(rel):
+            text = (self.root / rel).read_text()
+            _, sep, tail = text.partition("## Decision log")
+            self.assertTrue(sep, f"Missing Decision log section in {rel}")
+            table_lines = [line.strip() for line in tail.splitlines() if line.lstrip().startswith("|")]
+            self.assertGreaterEqual(len(table_lines), 2, f"Missing Decision log table in {rel}")
+            header = [cell.strip() for cell in table_lines[0].strip("|").split("|")]
+            rows = [[cell.strip() for cell in line.strip("|").split("|")] for line in table_lines[2:]]
+            return header, rows
+
+        template_header, template_rows = parse_log("Templates/decision.md")
+        self.assertEqual(template_header, ["ID", "Date", "Decision", "Status", "Reason or reopen trigger"])
+        self.assertEqual(template_rows, [])
+
+        for rel in ("Work/lamp.md", "Work/workshop.md"):
+            header, rows = parse_log(rel)
+            self.assertEqual(header, template_header, rel)
+            self.assertGreaterEqual(len(rows), 2, rel)
+            ids = {row[0] for row in rows}
+            for row in rows:
+                self.assertEqual(len(row), len(template_header), (rel, row))
+                row_id, date, decision, status, reason = row
+                self.assertRegex(row_id, r"^D-\d{2,}$", (rel, row_id))
+                self.assertRegex(date, r"^\d{4}-\d{2}-\d{2}$", (rel, date))
+                self.assertTrue(decision and reason, (rel, row))
+                match = re.fullmatch(r"Active|Superseded by (D-\d{2,})", status)
+                self.assertIsNotNone(match, f"Invalid status in {rel}: {status!r}")
+                if match and match.group(1):
+                    self.assertIn(match.group(1), ids, (rel, status))
+                    self.assertNotEqual(match.group(1), row_id, (rel, status))
 
     def test_only_leading_yaml_is_hidden(self):
         skill = self.root / "skills/onboard-project/SKILL.md"
@@ -215,7 +249,7 @@ class ReaderTests(unittest.TestCase):
                 page = ReaderLinks()
                 page.feed(self.run_build().decode())
                 text = "".join(page.article_text["doc-skills-onboard-project-skill"])
-                self.assertIn("Start a design project", text)
+                self.assertIn("Start a project", text)
                 self.assertNotIn("Hidden metadata", text)
                 self.assertNotIn("name: Fixture", text)
                 self.assertIn("--- A visible note.", text)
