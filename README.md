@@ -84,6 +84,18 @@ The [first Omni Brain commit](https://github.com/MateuszKruhlik/omni-brain/commi
 
 My private workshop also had its own phone connection so I could send feedback with my laptop shut. That remote setup is not built into Keepmark — though [an unbuilt adapter outline](Extensions/remote-handoff.md) is included if you want to design your own. What I kept in this standalone template is the piece I wanted in every project: one plain file showing what I approved and why.
 
-### Influences
+### Influences and references
 
-Public work that informed this approach includes [Greg Róg and Adam Gospodarczyk on product documentation and agent autonomy (in Polish)](https://www.youtube.com/watch?v=3pSATWHe2W4), [Angie Jones on context, access and feedback](https://www.youtube.com/watch?v=cV4UX7yTIDg), and Lauren Tan on scoped agent orchestration, independent verification and focused Grok Bot roles in [pstack](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack) ([AI Engineer talk](https://www.youtube.com/watch?v=O_zcc6Xl12g)).
+Keepmark grew out of a small set of public talks, guides and open skills that are worth reading and watching on their own.
+
+**Working with AI agents and durable context**
+
+- **Greg Róg and Adam Gospodarczyk** — [product documentation and agent autonomy (in Polish)](https://www.youtube.com/watch?v=3pSATWHe2W4): treating written product decisions, rather than chat history, as the durable anchor for agent autonomy.
+- **Angie Jones** — [Building for Autonomy: Agent Independence Without Losing Control](https://www.youtube.com/watch?v=cV4UX7yTIDg): keeping context tight, access boundaries explicit and human feedback in the loop instead of letting agents improvise past what was approved.
+- **Lauren Tan** — [pstack](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack) and [AI Engineer talk](https://www.youtube.com/watch?v=O_zcc6Xl12g): scoped work ownership, fresh-context handoffs, independent verification and focused Grok Bot roles — ideas adapted in my private workshop and summarized in the [remote handoff outline](Extensions/remote-handoff.md).
+
+**Craft, UX, UI and motion references used in this starter**
+
+- **UX writing and copy** — [UX Writing by Christopher Greer](https://github.com/content-designer/ux-writing-skill/blob/98cacde4ba2dd10ed28df43a8d53eef1e321c539/SKILL.md) (MIT) and the UK Government Digital Service guides to [writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces) and [error messages](https://design-system.service.gov.uk/components/error-message/).
+- **Usability and accessibility** — [UX Research by Califa](https://github.com/califa/skills/blob/80fc8d5ff60d4eaf5c8525548f6aa1d44c38f45a/skills/ux-research/SKILL.md) (MIT), the UK GDS guide to [moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) and the [W3C WCAG 2.2 guide to status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
+- **Interface craft and motion** — [Tactile Design by Kosta](https://github.com/kosta4a/tactile-design/blob/30495a2db7cb59a72bacea106118ffeab7af00d9/skills/tactile-design/SKILL.md) (MIT) for surfaces, hierarchy and controls, and [Review Animations by Emil Kowalski](https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/review-animations/SKILL.md) (MIT) for purposeful motion and reduced motion. See [Extensions/README.md](Extensions/README.md) for license pins and how to use them.
