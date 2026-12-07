@@ -48,6 +48,8 @@ PUBLIC_URLS = {
     "https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/LICENSE",
     "https://www.youtube.com/watch?v=3pSATWHe2W4",
     "https://www.youtube.com/watch?v=cV4UX7yTIDg",
+    "https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack",
+    "https://www.youtube.com/watch?v=O_zcc6Xl12g",
     "https://t3.codes/docs/cli",
     "https://docs.grok.com/grok-bot/security",
 }

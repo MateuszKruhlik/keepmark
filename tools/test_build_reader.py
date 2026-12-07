@@ -175,7 +175,7 @@ class ReaderTests(unittest.TestCase):
         page.feed(self.run_build().decode())
         text = "".join(page.article_text["doc-readme"])
         for excerpt in (story, "Turn the pivot collar (A) clockwise to lock the arm.", "Influences",
-                        "Greg Róg and Adam Gospodarczyk", "Angie Jones", "I am keeping this author note."):
+                        "Greg Róg and Adam Gospodarczyk", "Angie Jones", "Lauren Tan", "pstack", "I am keeping this author note."):
             self.assertIn(excerpt, text)
         self.assertIn("https://mateuszkruhlik.com", page.article_links["doc-readme"])
         self.assertEqual(page.article_links["doc-readme"][-1], "#doc-readme")

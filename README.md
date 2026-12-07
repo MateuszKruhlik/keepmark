@@ -86,4 +86,4 @@ My private workshop also had its own phone connection so I could send feedback w
 
 ### Influences
 
-Two public conversations that informed that work are [Greg Róg and Adam Gospodarczyk on product documentation and agent autonomy (in Polish)](https://www.youtube.com/watch?v=3pSATWHe2W4) and [Angie Jones on context, access and feedback](https://www.youtube.com/watch?v=cV4UX7yTIDg).
+Public work that informed this approach includes [Greg Róg and Adam Gospodarczyk on product documentation and agent autonomy (in Polish)](https://www.youtube.com/watch?v=3pSATWHe2W4), [Angie Jones on context, access and feedback](https://www.youtube.com/watch?v=cV4UX7yTIDg), and Lauren Tan on scoped agent orchestration, independent verification and focused Grok Bot roles in [pstack](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack) ([AI Engineer talk](https://www.youtube.com/watch?v=O_zcc6Xl12g)).
