@@ -146,7 +146,7 @@ class ReaderTests(unittest.TestCase):
         logo = ('<picture><source media="(prefers-color-scheme: dark)" srcset="Assets/logo-light.svg">'
                 '<img src="Assets/logo.svg" alt="" width="44" height="44"></picture>')
         variant = logo.replace('width="44"', 'width="45"')
-        title = "# Carrycard\n"
+        title = "# Keepmark\n"
         body = "Opening sentence.\n\n" + logo + "\n"
         readme = self.root / "README.md"
         readme.write_text(title + body)
@@ -196,7 +196,7 @@ class ReaderTests(unittest.TestCase):
             for line in block.splitlines():
                 self.assertLessEqual(len(line), 32, f"ASCII line exceeds 32 chars: {line!r}")
         tree_lines = blocks[1].splitlines()
-        self.assertEqual(tree_lines[0], "carrycard/")
+        self.assertEqual(tree_lines[0], "keepmark/")
         for line in tree_lines[1:]:
             rel = line.split("-- ", 1)[1].split()[0]
             self.assertTrue((self.root / rel).exists(), f"Missing path from README tree: {rel}")

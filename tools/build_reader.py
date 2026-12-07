@@ -97,7 +97,7 @@ def file_anchor(name):
 def blocks(path, source):
     """The example uses ATX headings, simple lists, pipe tables and paragraphs."""
     lines = markdown_lines(source)
-    if path == "README.md" and lines[:1] == ["# Carrycard"]:
+    if path == "README.md" and lines[:1] == ["# Keepmark"]:
         # The standalone reader keeps the title and skips its decorative image.
         for index, line in enumerate(lines[1:], start=1):
             if line.strip():
@@ -340,7 +340,7 @@ function route(focus) {
     else link.removeAttribute('aria-current');
   }
   document.querySelector('.skip').setAttribute('href', '#' + heading.id);
-  document.title = article.querySelector('h1').textContent + ' · Carrycard';
+  document.title = article.querySelector('h1').textContent + ' · Keepmark';
   if (!focus) return;
   if (mobile.matches) library.open = false;
   heading.focus({preventScroll:true});
@@ -448,9 +448,9 @@ def build(root):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="x-dns-prefetch-control" content="off"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Carrycard · Offline reader</title><style>{STYLE}</style></head>
+<title>Keepmark · Offline reader</title><style>{STYLE}</style></head>
 <body><a class="skip" href="#{first.id}">Skip to document</a>
-<header><a class="brand" href="#{first.id}">Carrycard</a><span>Example snapshot</span></header>
+<header><a class="brand" href="#{first.id}">Keepmark</a><span>Example snapshot</span></header>
 <div class="layout"><aside><details id="library" open><summary>Document library</summary>
 <div class="search" role="search" hidden><label class="sr" for="query">Search all documents</label>
 <input id="query" type="search" placeholder="Search all documents" autocomplete="off" spellcheck="false">

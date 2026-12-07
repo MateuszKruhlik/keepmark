@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="x-dns-prefetch-control" content="off"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Carrycard · Offline reader</title><style>
+<title>Keepmark · Offline reader</title><style>
 :root {color-scheme:light; --ink:#192e2a; --muted:#52645f; --accent:#12654f;
   --line:#cbd6cf; --paper:#fdfcf8; --wash:#edf2ec; font:100%/1.5 system-ui,sans-serif}
 * {box-sizing:border-box}
@@ -67,26 +67,26 @@ code {font-size:.9em}
 }
 </style></head>
 <body><a class="skip" href="#doc-readme">Skip to document</a>
-<header><a class="brand" href="#doc-readme">Carrycard</a><span>Example snapshot</span></header>
+<header><a class="brand" href="#doc-readme">Keepmark</a><span>Example snapshot</span></header>
 <div class="layout"><aside><details id="library" open><summary>Document library</summary>
 <div class="search" role="search" hidden><label class="sr" for="query">Search all documents</label>
 <input id="query" type="search" placeholder="Search all documents" autocomplete="off" spellcheck="false">
 <div id="count" role="status"></div><nav id="results" aria-label="Search results"></nav></div>
-<nav id="directory" aria-label="Documents"><p class="group">Start here</p><a class="navlink" href="#doc-readme">Carrycard</a>
+<nav id="directory" aria-label="Documents"><p class="group">Start here</p><a class="navlink" href="#doc-readme">Keepmark</a>
 <a class="navlink" href="#doc-templates-decision">Your first decision</a><p class="group">Lamp project</p><a class="navlink" href="#doc-context-lamp">Fold lamp</a>
 <a class="navlink" href="#doc-work-lamp">Lamp leaflet decision</a>
 <a class="navlink" href="#doc-product-instruction">Fold lamp leaflet</a><p class="group">Workshop project</p><a class="navlink" href="#doc-context-workshop">3D workshop</a>
 <a class="navlink" href="#doc-work-workshop">3D workshop decisions</a><p class="group">Reference &amp; methods</p><a class="navlink" href="#doc-knowledge-parts">Lamp parts and drawing</a>
 <a class="navlink" href="#doc-experts-ux-writing">UX Writing</a>
 <a class="navlink" href="#doc-experts-ux">UX</a><p class="group">Workspace</p><a class="navlink" href="#doc-context-projects">Projects</a>
-<a class="navlink" href="#doc-agents">Working in Carrycard</a>
+<a class="navlink" href="#doc-agents">Working in Keepmark</a>
 <a class="navlink" href="#doc-skills-onboard-project-skill">Start a project</a><p class="group">Extensions</p><a class="navlink" href="#doc-extensions-readme">When you need more</a>
 <a class="navlink" href="#doc-extensions-remote-handoff">Optional remote handoff</a></nav></details></aside>
-<main><article id="doc-readme" aria-labelledby="doc-readme--carrycard">
+<main><article id="doc-readme" aria-labelledby="doc-readme--keepmark">
 <div class="source">README.md</div>
-<h1 tabindex="-1" id="doc-readme--carrycard">Carrycard</h1>
+<h1 tabindex="-1" id="doc-readme--keepmark">Keepmark</h1>
 <p><strong>Give a teammate or a fresh AI chat the decisions you actually approved.</strong></p>
-<p>Carrycard is one plain-Markdown card per project: the exact choice, the reason, what you ruled out and what is still open. It starts with one decision, keeps a short log as the project grows, and works in any AI chat or in Codex and Claude Code, with nothing to install.</p>
+<p>Keepmark is one plain-Markdown decision card per project: the exact choice, the reason, what you ruled out and what is still open. It starts with one decision, keeps a short log as the project grows, and works in any AI chat or in Codex and Claude Code, with nothing to install.</p>
 <p><a href="#doc-templates-decision">Start a decision for your project</a> · <a href="#doc-work-lamp">Explore the example decision</a></p>
 <p>GitHub topics · <a href="https://github.com/topics/decision-log">decision-log</a> · <a href="https://github.com/topics/markdown-template">markdown-template</a> · <a href="https://github.com/topics/agents-md">agents-md</a> · <a href="https://github.com/topics/product-design">product-design</a></p>
 <h2 tabindex="-1" id="doc-readme--who-its-for">Who it’s for</h2>
@@ -115,7 +115,7 @@ Teammate or fresh AI chat</code></pre>
 <p><strong>File-aware assistant.</strong> Download the ZIP from GitHub or clone the repo. Open the folder in Codex or Claude Code. Try <strong>“Read AGENTS.md. Set up Checkout using this payment-status frame [paste frame link]. We’ve approved ‘Pending’ until the bank confirms the payment. The declined-payment message is still open.”</strong> The <a href="#doc-skills-onboard-project-skill">onboarding guide</a> creates a project page and a decision card, then links them from the <a href="#doc-context-projects">project map</a>. Keep your existing product files where they are.</p>
 <p><strong>Offline.</strong> Open <code>reader.html</code> from the downloaded folder in a browser. Choose <strong>Your first decision → Download blank card</strong>. The reader shows both bundled examples and gives you an editable Markdown file.</p>
 <h2 tabindex="-1" id="doc-readme--where-the-files-live">Where the files live</h2>
-<pre><code>carrycard/
+<pre><code>keepmark/
 |-- Templates/decision.md
 |-- Context/projects.md
 |-- Work/       decisions
@@ -132,9 +132,9 @@ Teammate or fresh AI chat</code></pre>
 <p>In the fictional lamp project, step 2 of an assembly leaflet says “Turn the collar,” which could refer to either of two parts. “Lower collar” (D-01) changes meaning when the folded lamp is flipped. The <a href="#doc-product-instruction--step-2">accepted instruction</a> (D-02) uses the <a href="#doc-knowledge-parts">printed parts key</a>: <strong>“Turn the pivot collar (A) clockwise to lock the arm.”</strong> Whether to label both collars on the drawing sits under <strong>Proposal</strong>.</p>
 <ol><li>Give the first chat a copy of the <a href="#doc-work-lamp">lamp decision</a>. Say <strong>“I’ve decided to label both collars A and B on the drawing. Add that as D-03 alongside D-02, update Decision, and keep the artwork and reader test under Next.”</strong> In an ordinary chat, copy the updated card back into your file. In a file-aware assistant, check the saved Markdown.</li><li>Give a fresh chat that updated card, or open the same folder in your file-aware assistant (with <code>AGENTS.md</code>). Ask <strong>“What decisions are active on the lamp leaflet, and what still needs doing?”</strong> It should recover both active choices (D-02 and D-03) and leave both the artwork and the reader test open.</li></ol>
 <h2 tabindex="-1" id="doc-readme--where-it-came-from">Where it came from</h2>
-<p>I’m Matik (Mateusz Kruhlik), a product designer. Carrycard grew out of Omni Brain, an earlier workspace I built to keep my project notes and methods together. I kept testing it in my private workshop on client work, studio projects and things I built for myself.</p>
+<p>I’m Matik (Mateusz Kruhlik), a product designer. Keepmark grew out of Omni Brain, an earlier workspace I built to keep my project notes and methods together. I kept testing it in my private workshop on client work, studio projects and things I built for myself.</p>
 <p>The <a href="https://github.com/MateuszKruhlik/omni-brain/commit/e55c6cbb587af8416ac1e31c1bd7186cbf57f724">first Omni Brain commit</a> dates to April 2026. By December 4, 2026, my workshop had a page for each of <strong>57 projects</strong>, up from 42 in the index at the end of July. In <strong>44 of those folders</strong>, I kept a separate file for decisions; <strong>34 of the 35</strong> I actually used held more than one decision.</p>
-<p>My private workshop also had its own phone connection so I could send feedback with my laptop shut. That remote setup is not built into Carrycard — though <a href="#doc-extensions-remote-handoff">an unbuilt adapter outline</a> is included if you want to design your own. What I carried into this standalone template is the piece I wanted in every project: one plain file showing what I approved and why.</p>
+<p>My private workshop also had its own phone connection so I could send feedback with my laptop shut. That remote setup is not built into Keepmark — though <a href="#doc-extensions-remote-handoff">an unbuilt adapter outline</a> is included if you want to design your own. What I kept in this standalone template is the piece I wanted in every project: one plain file showing what I approved and why.</p>
 <h3 tabindex="-1" id="doc-readme--influences">Influences</h3>
 <p>Two public conversations that informed that work are <a href="https://www.youtube.com/watch?v=3pSATWHe2W4">Greg Róg and Adam Gospodarczyk on product documentation and agent autonomy (in Polish)</a> and <a href="https://www.youtube.com/watch?v=cV4UX7yTIDg">Angie Jones on context, access and feedback</a>.</p>
 </article>
@@ -255,9 +255,9 @@ Teammate or fresh AI chat</code></pre>
 <tr><td data-label="Project">3D workshop</td><td data-label="Project page"><a href="#doc-context-workshop">3D workshop</a></td><td data-label="Use it for">CAD tolerances, safety boundaries, material rules and hardware decisions.</td></tr>
 </tbody></table>
 </article>
-<article id="doc-agents" aria-labelledby="doc-agents--working-in-carrycard">
+<article id="doc-agents" aria-labelledby="doc-agents--working-in-keepmark">
 <div class="source">AGENTS.md</div>
-<h1 tabindex="-1" id="doc-agents--working-in-carrycard">Working in Carrycard</h1>
+<h1 tabindex="-1" id="doc-agents--working-in-keepmark">Working in Keepmark</h1>
 <p>Open <a href="#doc-context-projects">the project map</a> and follow one relevant project to its decision card and artifact. For a first visit or an explicit request to set up a project, use the <a href="#doc-skills-onboard-project-skill">onboarding guide</a>.</p>
 <ul><li>For status or resuming, read the current card. Report what still stands (<strong>Decision</strong> and every <code>Active</code> row in the log), its reason and the next open action or reopen trigger. A question about status, history or whether something could work requires no edits.</li><li>When a card names someone, preserve what they actually did. Someone who requested a proof may be a different person from the one who will check it. Say when evidence was checked, and call an old check stale rather than current.</li><li>When the user offers an idea, keep it under <strong>Proposal</strong> as a suggestion. When they make a decision, update <strong>Decision</strong> with the choice, reason and date. Once the card holds two decisions, keep every decision as a row in the log with status <code>Active</code> or <code>Superseded by D-…</code>, and write a lasting no as a decision starting <code>NO-BUY:</code>, <code>Rejected:</code> or <code>Boundary:</code>. When they ask for an artifact change, edit the artifact and update its reference on the card. Leave unmade work, unrun tests and reopen triggers under <strong>Next</strong>.</li><li>Keep all six fields: write “None yet” instead of deleting one, and record a lasting rule as a <code>Boundary:</code> decision instead of adding a field.</li><li>Choose <a href="#doc-experts-ux-writing">UX Writing</a> for a wording decision and <a href="#doc-experts-ux">UX</a> for a usability question or test, or follow a method the project page links. Ordinary project work can proceed directly. The project keeps the decision when the method changes.</li></ul>
 </article>
@@ -348,7 +348,7 @@ function route(focus) {
     else link.removeAttribute('aria-current');
   }
   document.querySelector('.skip').setAttribute('href', '#' + heading.id);
-  document.title = article.querySelector('h1').textContent + ' · Carrycard';
+  document.title = article.querySelector('h1').textContent + ' · Keepmark';
   if (!focus) return;
   if (mobile.matches) library.open = false;
   heading.focus({preventScroll:true});

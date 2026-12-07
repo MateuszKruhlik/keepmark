@@ -1,10 +1,10 @@
-# Carrycard
+# Keepmark
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="Assets/logo-light.svg"><img src="Assets/logo.svg" alt="" width="44" height="44"></picture>
 
 **Give a teammate or a fresh AI chat the decisions you actually approved.**
 
-Carrycard is one plain-Markdown card per project: the exact choice, the reason, what you ruled out and what is still open. It starts with one decision, keeps a short log as the project grows, and works in any AI chat or in Codex and Claude Code, with nothing to install.
+Keepmark is one plain-Markdown decision card per project: the exact choice, the reason, what you ruled out and what is still open. It starts with one decision, keeps a short log as the project grows, and works in any AI chat or in Codex and Claude Code, with nothing to install.
 
 [Start a decision for your project](Templates/decision.md) · [Explore the example decision](Work/lamp.md)
 
@@ -53,7 +53,7 @@ Teammate or fresh AI chat
 ## Where the files live
 
 ```text
-carrycard/
+keepmark/
 |-- Templates/decision.md
 |-- Context/projects.md
 |-- Work/       decisions
@@ -78,11 +78,11 @@ In the fictional lamp project, step 2 of an assembly leaflet says “Turn the co
 
 ## Where it came from
 
-I’m Matik (Mateusz Kruhlik), a product designer. Carrycard grew out of Omni Brain, an earlier workspace I built to keep my project notes and methods together. I kept testing it in my private workshop on client work, studio projects and things I built for myself.
+I’m Matik (Mateusz Kruhlik), a product designer. Keepmark grew out of Omni Brain, an earlier workspace I built to keep my project notes and methods together. I kept testing it in my private workshop on client work, studio projects and things I built for myself.
 
 The [first Omni Brain commit](https://github.com/MateuszKruhlik/omni-brain/commit/e55c6cbb587af8416ac1e31c1bd7186cbf57f724) dates to April 2026. By December 4, 2026, my workshop had a page for each of **57 projects**, [up from 42 in the index at the end of July](Assets/workshop-projects.svg). In **44 of those folders**, I kept a separate file for decisions; **34 of the 35** I actually used held more than one decision.
 
-My private workshop also had its own phone connection so I could send feedback with my laptop shut. That remote setup is not built into Carrycard — though [an unbuilt adapter outline](Extensions/remote-handoff.md) is included if you want to design your own. What I carried into this standalone template is the piece I wanted in every project: one plain file showing what I approved and why.
+My private workshop also had its own phone connection so I could send feedback with my laptop shut. That remote setup is not built into Keepmark — though [an unbuilt adapter outline](Extensions/remote-handoff.md) is included if you want to design your own. What I kept in this standalone template is the piece I wanted in every project: one plain file showing what I approved and why.
 
 ### Influences
 
