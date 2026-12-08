@@ -78,9 +78,11 @@ In the fictional lamp project, step 2 of an assembly leaflet says “Turn the co
 
 ## Where it came from
 
-I’m Matik ([Mateusz Kruhlik](https://mateuszkruhlik.com)), a product designer. Keepmark grew out of Omni Brain, an earlier workspace I built to keep my project notes and methods together. I kept testing it in my private workshop on client work, studio projects and things I built for myself.
+I’m Matik ([Mateusz Kruhlik](https://mateuszkruhlik.com)), a product designer. Keepmark grew out of [Omni Brain](https://github.com/MateuszKruhlik/omni-brain/commit/e55c6cbb587af8416ac1e31c1bd7186cbf57f724), an earlier workspace I built to keep my project notes and methods together. I kept testing it in my private workshop on client work, studio projects and things I built for myself.
 
-The [first Omni Brain commit](https://github.com/MateuszKruhlik/omni-brain/commit/e55c6cbb587af8416ac1e31c1bd7186cbf57f724) dates to April 2026. By December 4, 2026, my workshop had a page for each of **57 projects**, [up from 42 in the index at the end of July](Assets/workshop-projects.svg). In **44 of those folders**, I kept a separate file for decisions; **34 of the 35** I actually used held more than one decision.
+In April 2026, my Omni Brain workspace already had a [template for recording what I’d decided](https://github.com/MateuszKruhlik/omni-brain/blob/e55c6cbb587af8416ac1e31c1bd7186cbf57f724/docs/projects/example_project/decisions.md), why, and which alternatives I’d considered. That template grew into Keepmark’s decision card. Later, MEGA.dev influenced how I organized my workshop into three folders. Their public [Inbox filing example](https://github.com/MEGA-DOT-DEV/examples/blob/3f25bd5a0d0d8b4b08145ed5a9534683d08aeb82/examples/inbox-filing/README.md#L29-L32) shows the same split into `Context`, `Work`, and `Knowledge`.
+
+By December 4, 2026, my workshop had a page for each of **57 projects**, [up from 42 in the index at the end of July](Assets/workshop-projects.svg). In **44 of those folders**, I kept a separate file for decisions; **34 of the 35** I actually used held more than one decision.
 
 My private workshop also had its own phone connection so I could send feedback with my laptop shut. That remote setup is not built into Keepmark — though [an unbuilt adapter outline](Extensions/remote-handoff.md) is included if you want to design your own. What I kept in this standalone template is the piece I wanted in every project: one plain file showing what I approved and why.
 
@@ -90,8 +92,8 @@ Keepmark grew out of a small set of public talks, guides and open skills that ar
 
 **Working with AI agents and durable context**
 
-- **Greg Róg and Adam Gospodarczyk** — [product documentation and agent autonomy (in Polish)](https://www.youtube.com/watch?v=3pSATWHe2W4): treating written product decisions, rather than chat history, as the durable anchor for agent autonomy.
-- **Angie Jones** — [Building for Autonomy: Agent Independence Without Losing Control](https://www.youtube.com/watch?v=cV4UX7yTIDg): keeping context tight, access boundaries explicit and human feedback in the loop instead of letting agents improvise past what was approved.
+- **Greg Róg and Adam Gospodarczyk** show how they keep decisions alongside open and completed tasks in a [product specification (in Polish, 20:58)](https://www.youtube.com/watch?v=3pSATWHe2W4&t=1258s).
+- **Angie Jones** explains how she limits an agent’s access and uses tests and replays to check its work in [Building for Autonomy (12:38)](https://www.youtube.com/watch?v=cV4UX7yTIDg&t=758s). In Keepmark, you decide when a proposal becomes an approved decision.
 - **Lauren Tan** — [pstack](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack) and [AI Engineer talk](https://www.youtube.com/watch?v=O_zcc6Xl12g): scoped work ownership, fresh-context handoffs, independent verification and focused Grok Bot roles — ideas adapted in my private workshop and summarized in the [remote handoff outline](Extensions/remote-handoff.md).
 
 **Craft, UX, UI and motion references used in this starter**
