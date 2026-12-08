@@ -18,7 +18,3 @@
 | --- | --- | --- | --- | --- |
 | D-01 | 2026-11-18 | Step 2: “Turn the lower collar clockwise to lock the arm.” | Superseded by D-02 | Replaced “Turn the collar,” which fits both parts. |
 | D-02 | 2026-11-25 | Step 2: “Turn the pivot collar (A) clockwise to lock the arm.” | Active | “Lower” points to the other part when the folded lamp is flipped. The printed letter does not. Accepted in [step 2](../Product/instruction.md#step-2). |
-
-## When the project resumes
-
-Read **Decision**, every `Active` row in the **Decision log** and **Next** above before suggesting edits. If the drawing choice has been approved, record it as D-03 (`Active`) and update **Decision**, keeping D-02 active and unproduced artwork and unrun reader tests under **Next**.

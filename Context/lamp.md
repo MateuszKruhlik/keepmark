@@ -6,4 +6,4 @@ The design task is one line in step 2 and its relationship to the printed parts 
 
 Start with the [current decision and open question](../Work/lamp.md). The [leaflet](../Product/instruction.md) contains the accepted wording, and the [reference](../Knowledge/parts.md) supplies the engineering terms and drawing description.
 
-Use [UX Writing](../Experts/ux-writing.md) for a change to the wording. For the open question about which collar someone will point to, use [UX](../Experts/ux.md).
+Use [UX Writing](../Experts/ux-writing.md) for a change to the wording. For a question about which collar someone will point to, use [UX](../Experts/ux.md).

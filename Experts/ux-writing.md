@@ -2,9 +2,7 @@
 
 Use this method when the reader knows where to look but the words leave an action or an object ambiguous.
 
-1. Read the line in its place in the artifact. Name the action, the object and the outcome.
-2. Check the names and directions against the product reference. Preserve terms a reader will see again.
-3. Return a replacement line, the reason for the change and a link to the supporting fact. Record accepted wording with the project.
+Return a replacement line, the reason for the change and a link to the supporting fact. The line is ready when, read in its place in the artifact, it leaves one action, one object and one outcome, and its names and directions match the product reference. Preserve terms a reader will see again. Record accepted wording with the project.
 
 In the lamp leaflet, “collar” matches two parts. “Pivot collar (A)” matches one item in the parts key. Testing whether readers can find that part on the drawing is a separate decision for [UX](ux.md).
 
