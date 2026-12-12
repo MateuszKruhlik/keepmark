@@ -17,13 +17,15 @@ import unittest
 GENERATOR = Path(__file__).with_name("build_reader.py").absolute()
 SOURCES = ("README.md", "AGENTS.md", "Context/lamp.md", "Work/lamp.md", "Product/instruction.md",
            "Context/workshop.md", "Work/workshop.md",
-           "Knowledge/parts.md", "Experts/ux.md", "Experts/ux-writing.md", "Context/projects.md",
+           "Knowledge/parts.md", "Experts/ux.md", "Experts/ux-writing.md", "Experts/engineering.md",
+           "Context/projects.md",
            "skills/onboard-project/SKILL.md", "Extensions/README.md", "Extensions/remote-handoff.md",
            "Templates/decision.md")
 ASSET_HASHES = {
     "Assets/logo-light.svg": "53afcac60f328b9caa20df6287086aa707e89322ed1f8f4f069aa257217ae291",
     "Assets/logo.svg": "1c7d1d4b94114babf69790aa5e5cd0c60465a76809d7b748e54384589f8a7532",
     "LICENSE": "f7746a97a167bc935e67f43808deb5f0c1e3d9bd42b0205fc8250b9cb3a994ea",
+    "Experts/PONYTAIL-LICENSE.txt": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
 }
 CARD_FIELDS = ("Artifact", "Under review", "Evidence", "Proposal", "Decision", "Next")
 
@@ -122,6 +124,22 @@ class ReaderTests(unittest.TestCase):
         self.assertIn(b"Portable roundtrip marker.", self.run_build())
         instruction.write_bytes(source)
         self.assertEqual(original, self.run_build())
+
+    def test_engineering_method_is_reachable_with_modes_and_source_links(self):
+        page = ReaderLinks()
+        page.feed(self.run_build().decode())
+        target = "#doc-experts-engineering"
+        for entry in ("doc-readme", "doc-agents"):
+            self.assertIn(target, page.article_links[entry], entry)
+        for heading in ("make-a-change", "review-a-change", "audit-a-repository",
+                        "take-a-task-to-a-pull-request"):
+            self.assertIn(target[1:] + "--" + heading, page.ids)
+            self.assertIn(target + "--" + heading, page.article_links[target[1:]])
+        sources = page.article_links[target[1:]]
+        pin = "4b36f09c2754e7663f93afe1ee8b79b684e59356"
+        self.assertIn("https://github.com/DietrichGebert/ponytail/tree/" + pin + "/skills", sources)
+        self.assertIn("https://github.com/DietrichGebert/ponytail/blob/" + pin + "/LICENSE", sources)
+        self.assertIn("Experts/PONYTAIL-LICENSE.txt", "".join(page.article_text[target[1:]]))
 
     def test_only_the_blank_card_downloads_its_exact_source(self):
         template = self.root / "Templates/decision.md"

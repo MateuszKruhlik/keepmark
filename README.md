@@ -21,6 +21,7 @@ Made by a product designer, for anything you design or build: a screen, an assem
 - **Return after a break.** After a week on another project, you remember discussing three versions. Open the project’s card to find what still stands, what replaced an earlier try and the test you still need to run.
 - **Hand off a review.** An engineer or collaborator asks what to build. Send the card with the approved changes and a link to the artifact. They can also see which alternative is still a proposal.
 - **Keep a no.** You ruled out a $1,200 tool or a risky shortcut and know what would make you reconsider. Record it as an active `NO-BUY:` or `Boundary:` row with its reopen trigger so the idea does not creep back three months later. [See the 3D workshop card](Work/workshop.md).
+- **Change or check code.** Ask for a fix, a review, a repository audit or help taking a task to a pull request. The [Engineering method](Experts/engineering.md) keeps the checks and permissions with the actual product. Reviews and audits return findings without editing files.
 - **Check a promise against research.** A tooltip says “Undo anytime.” Your test covered the same session. Record that limit and check date under **Evidence**, then check whether undo still works after someone closes and reopens the file. [Try the UX Writing method](Experts/ux-writing.md#check-a-claim-against-sources).
 
 ```text

@@ -21,7 +21,8 @@ LIBRARY = {
     "Start here": ("README.md", CARD_TEMPLATE),
     "Lamp project": ("Context/lamp.md", "Work/lamp.md", "Product/instruction.md"),
     "Workshop project": ("Context/workshop.md", "Work/workshop.md"),
-    "Reference & methods": ("Knowledge/parts.md", "Experts/ux-writing.md", "Experts/ux.md"),
+    "Reference & methods": ("Knowledge/parts.md", "Experts/ux-writing.md", "Experts/ux.md",
+                            "Experts/engineering.md"),
     "Workspace": ("Context/projects.md", "AGENTS.md", "skills/onboard-project/SKILL.md"),
     "Extensions": ("Extensions/README.md", "Extensions/remote-handoff.md"),
 }
@@ -52,6 +53,8 @@ PUBLIC_URLS = {
     "https://www.youtube.com/watch?v=cV4UX7yTIDg&t=758s",
     "https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack",
     "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+    "https://github.com/DietrichGebert/ponytail/tree/4b36f09c2754e7663f93afe1ee8b79b684e59356/skills",
+    "https://github.com/DietrichGebert/ponytail/blob/4b36f09c2754e7663f93afe1ee8b79b684e59356/LICENSE",
     "https://t3.codes/docs/cli",
     "https://docs.grok.com/grok-bot/security",
 }
